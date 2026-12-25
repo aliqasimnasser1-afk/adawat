@@ -67,4 +67,5 @@ export const TOOLS = [
   { slug: 'savings', cat: 'money', mark: 'نمو', name: 'حاسبة الادخار', desc: 'نمو المدخرات الشهرية مع العائد السنوي.', keys: 'استثمار فائدة مركبة توفير compound' },
   { slug: 'price-compare', cat: 'money', mark: '1 كجم', name: 'مقارنة الأسعار', desc: 'أي عبوة أوفر؟ قارن سعر الكيلو أو اللتر أو الحبة.', keys: 'ارخص اوفر سوبرماركت unit price' },
   { slug: 'savings-goal', cat: 'money', mark: 'هدف', name: 'هدف الادخار', desc: 'كم تدّخر كل شهر لتصل إلى مبلغ معين.', keys: 'توفير جمع مبلغ goal' },
+  { slug: 'fuel-cost', cat: 'money', mark: '⛽', name: 'تكلفة البنزين', desc: 'تكلفة وقود الرحلة حسب المسافة واستهلاك السيارة.', keys: 'وقود سفر سيارة لتر fuel petrol' },
 ];
