@@ -48,4 +48,5 @@ export const TOOLS = [
   { slug: 'join-lines', cat: 'text', mark: 'أ، ب', name: 'دمج الأسطر وتقسيمها', desc: 'تحويل القائمة إلى سطر واحد بفواصل، أو العكس.', keys: 'فاصلة قائمة اكسل join split comma' },
   { slug: 'filter-lines', cat: 'text', mark: 'سطر', name: 'تصفية الأسطر', desc: 'إبقاء الأسطر التي فيها كلمة معينة أو حذفها.', keys: 'فلترة بحث grep filter' },
   { slug: 'number-lines', cat: 'text', mark: '1. 2.', name: 'ترقيم الأسطر', desc: 'إضافة رقم في بداية كل سطر.', keys: 'تعداد قائمة مرقمة numbering' },
+  { slug: 'wrap-lines', cat: 'text', mark: '« »', name: 'إضافة نص لكل سطر', desc: 'إضافة كلمة أو رمز في بداية كل سطر أو نهايته.', keys: 'بادئة لاحقة prefix suffix' },
 ];
