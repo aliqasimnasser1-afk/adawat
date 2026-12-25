@@ -73,6 +73,7 @@ const head = (L, { title, desc, path, base }) => `<!doctype html>
   <link rel="preload" href="${base}fonts/readex-pro-${L.code === 'en' ? 'latin' : 'arabic'}-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="${base}fonts/lalezar-${L.code === 'en' ? 'latin' : 'arabic'}-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${base}css/site.css">
+  <script>if (location.hostname.endsWith('.github.io')) location.replace('${SITE}' + location.pathname.replace(/^\\/adawat\\//, '') + location.search + location.hash);</script>
   <script>try { const t = localStorage.getItem('adawat-theme'); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
 </head>`;
 
