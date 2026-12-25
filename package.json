@@ -1,0 +1,12 @@
+{
+  "name": "adawat",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "أدوات عربية مجانية تعمل داخل المتصفح",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.js",
+    "dev": "python -m http.server 8000"
+  }
+}
