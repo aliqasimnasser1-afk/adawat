@@ -72,4 +72,5 @@ export const TOOLS = [
   { slug: 'freelance-rate', cat: 'money', mark: 'ساعة', name: 'سعر ساعة العمل الحر', desc: 'السعر الذي يغطي دخلك ومصاريفك وأيام إجازتك.', keys: 'فريلانس مستقل تسعير freelance hourly' },
   { slug: 'iban', cat: 'money', mark: 'IBAN', name: 'التحقق من الآيبان', desc: 'فحص صحة رقم الآيبان ومعرفة البنك السعودي.', keys: 'ايبان حساب بنكي بنك iban' },
   { slug: 'zatca-qr', cat: 'money', mark: 'فاتورة', name: 'رمز الفاتورة الإلكترونية', desc: 'رمز QR للفاتورة المبسطة حسب متطلبات هيئة الزكاة.', keys: 'زاتكا ضريبة فوترة zatca qr' },
+  { slug: 'date-add', cat: 'date', mark: '+30', name: 'إضافة أيام إلى تاريخ', desc: 'التاريخ بعد مدة أو قبلها بالميلادي والهجري.', keys: 'جمع طرح مدة موعد add days' },
 ];
