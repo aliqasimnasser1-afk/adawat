@@ -78,4 +78,5 @@ export const TOOLS = [
   { slug: 'hijri-events', cat: 'date', mark: 'رمضان', name: 'المناسبات الهجرية', desc: 'كم باقي على رمضان والعيدين ويوم عرفة.', keys: 'عيد الفطر الاضحى عاشوراء ramadan eid' },
   { slug: 'hijri-calendar', cat: 'date', mark: 'تقويم', name: 'التقويم الهجري', desc: 'شهر هجري كامل مع ما يقابله بالميلادي.', keys: 'ام القرى شهر رزنامة calendar' },
   { slug: 'time-diff', cat: 'date', mark: '8:30', name: 'الفرق بين وقتين', desc: 'مدة الدوام أو الموعد بين ساعتين مع خصم الراحة.', keys: 'ساعات عمل وردية time difference' },
+  { slug: 'time-sum', cat: 'date', mark: '1:30+', name: 'جمع الأوقات', desc: 'جمع مدد مثل 1:30 و2:45 في مجموع واحد.', keys: 'ساعات دقائق تايم شيت sum time' },
 ];
