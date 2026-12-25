@@ -82,4 +82,5 @@ export const TOOLS = [
   { slug: 'world-clock', cat: 'date', mark: 'GMT', name: 'الوقت في مدن العالم', desc: 'كم الساعة الآن في مدن أخرى، أو في وقت تختاره.', keys: 'توقيت فرق الوقت اجتماع time zone' },
   { slug: 'unix-time', cat: 'date', mark: '1970', name: 'تحويل Unix Time', desc: 'تحويل الطابع الزمني إلى تاريخ والعكس.', keys: 'timestamp epoch برمجة' },
   { slug: 'due-date', cat: 'date', mark: 'حمل', name: 'موعد الولادة المتوقع', desc: 'الموعد التقريبي وأسبوع الحمل الحالي.', keys: 'حامل اسبوع طفل pregnancy' },
+  { slug: 'calendar-event', cat: 'date', mark: 'موعد', name: 'ملف موعد للتقويم', desc: 'ملف يضيف الموعد إلى تقويم الجوال أو الكمبيوتر.', keys: 'دعوة اجتماع ics calendar' },
 ];
