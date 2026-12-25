@@ -68,4 +68,5 @@ export const TOOLS = [
   { slug: 'price-compare', cat: 'money', mark: '1 كجم', name: 'مقارنة الأسعار', desc: 'أي عبوة أوفر؟ قارن سعر الكيلو أو اللتر أو الحبة.', keys: 'ارخص اوفر سوبرماركت unit price' },
   { slug: 'savings-goal', cat: 'money', mark: 'هدف', name: 'هدف الادخار', desc: 'كم تدّخر كل شهر لتصل إلى مبلغ معين.', keys: 'توفير جمع مبلغ goal' },
   { slug: 'fuel-cost', cat: 'money', mark: '⛽', name: 'تكلفة البنزين', desc: 'تكلفة وقود الرحلة حسب المسافة واستهلاك السيارة.', keys: 'وقود سفر سيارة لتر fuel petrol' },
+  { slug: 'electricity', cat: 'money', mark: 'كيلوواط', name: 'استهلاك الكهرباء', desc: 'تكلفة تشغيل أي جهاز في الشهر.', keys: 'فاتورة مكيف واط kwh electricity' },
 ];
