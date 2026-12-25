@@ -36,4 +36,5 @@ export const TOOLS = [
   { slug: 'password', cat: 'misc', mark: '•••', name: 'إنشاء كلمة مرور', desc: 'كلمات مرور عشوائية وقوية.', keys: 'باسورد رقم سري password' },
   { slug: 'color', cat: 'misc', mark: '#', name: 'الألوان والتباين', desc: 'تحويل اللون وفحص وضوح النص فوق الخلفية.', keys: 'hex rgb hsl contrast لون' },
   { slug: 'json', cat: 'misc', mark: '{ }', name: 'تنسيق JSON', desc: 'ترتيب JSON أو ضغطه مع تحديد مكان الخطأ.', keys: 'format validate minify' },
+  { slug: 'base64', cat: 'misc', mark: '64', name: 'ترميز Base64', desc: 'تحويل النص إلى Base64 وإرجاعه، مع دعم العربية.', keys: 'encode decode ترميز' },
 ];
