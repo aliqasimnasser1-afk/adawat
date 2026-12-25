@@ -83,4 +83,5 @@ export const TOOLS = [
   { slug: 'unix-time', cat: 'date', mark: '1970', name: 'تحويل Unix Time', desc: 'تحويل الطابع الزمني إلى تاريخ والعكس.', keys: 'timestamp epoch برمجة' },
   { slug: 'due-date', cat: 'date', mark: 'حمل', name: 'موعد الولادة المتوقع', desc: 'الموعد التقريبي وأسبوع الحمل الحالي.', keys: 'حامل اسبوع طفل pregnancy' },
   { slug: 'calendar-event', cat: 'date', mark: 'موعد', name: 'ملف موعد للتقويم', desc: 'ملف يضيف الموعد إلى تقويم الجوال أو الكمبيوتر.', keys: 'دعوة اجتماع ics calendar' },
+  { slug: 'stopwatch', cat: 'date', mark: '0:00', name: 'ساعة إيقاف', desc: 'قياس الوقت مع تسجيل اللفات.', keys: 'كرونومتر رياضة stopwatch lap' },
 ];
