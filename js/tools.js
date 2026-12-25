@@ -59,4 +59,5 @@ export const TOOLS = [
   { slug: 'markdown', cat: 'text', mark: '#', name: 'معاينة Markdown', desc: 'كتابة Markdown ورؤية النتيجة ونسخ HTML.', keys: 'محرر readme تنسيق' },
   { slug: 'zakat', cat: 'money', mark: '2.5%', name: 'حاسبة زكاة المال', desc: 'النصاب ومقدار الزكاة على النقد والذهب والتجارة.', keys: 'زكاة نصاب ذهب zakat' },
   { slug: 'gold', cat: 'money', mark: '21', name: 'حاسبة الذهب', desc: 'سعر القطعة حسب الوزن والعيار مع المصنعية والضريبة.', keys: 'عيار جرام سعر ذهب gold karat' },
+  { slug: 'end-of-service', cat: 'money', mark: 'نهاية', name: 'مكافأة نهاية الخدمة', desc: 'تقدير المكافأة حسب نظام العمل السعودي.', keys: 'استقالة فصل مكافأة موظف' },
 ];
