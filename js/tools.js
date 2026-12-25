@@ -43,4 +43,5 @@ export const TOOLS = [
   { slug: 'case-converter', cat: 'text', mark: 'Aa', name: 'حالة الحروف الإنجليزية', desc: 'تحويل النص إلى كبير أو صغير أو صيغ البرمجة.', keys: 'كابيتال سمول upper lower title camel snake' },
   { slug: 'find-replace', cat: 'text', mark: 'أ ← ب', name: 'بحث واستبدال', desc: 'استبدال كلمة في النص كله مرة واحدة.', keys: 'تبديل تغيير كلمة find replace regex' },
   { slug: 'word-frequency', cat: 'text', mark: '×7', name: 'تكرار الكلمات', desc: 'أكثر الكلمات ورودًا في النص وعدد مرات كل كلمة.', keys: 'احصاء كلمات مفتاحية seo frequency' },
+  { slug: 'slugify', cat: 'text', mark: 'a-b', name: 'عنوان الرابط', desc: 'تحويل العنوان إلى رابط نظيف يدعم العربية.', keys: 'سلق مقال مدونة slug url' },
 ];
