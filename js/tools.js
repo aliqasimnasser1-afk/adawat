@@ -18,4 +18,5 @@ export const TOOLS = [
   { slug: 'vat', cat: 'calc', mark: '15%', name: 'ضريبة القيمة المضافة', desc: 'إضافة الضريبة إلى السعر أو استخراجها منه.', keys: 'فاتورة vat tax زكاة' },
   { slug: 'percentage', cat: 'calc', mark: '%', name: 'النسبة المئوية', desc: 'حساب نسبة من رقم، أو نسبة التغير بين رقمين.', keys: 'بالمئة زيادة نقص percent' },
   { slug: 'discount', cat: 'calc', mark: '−30%', name: 'حاسبة الخصم', desc: 'السعر بعد الخصم وبعد الخصم الإضافي.', keys: 'تخفيض عرض كوبون discount sale' },
+  { slug: 'installments', cat: 'calc', mark: '12×', name: 'حاسبة الأقساط', desc: 'القسط الشهري وإجمالي التكلفة لأي تمويل.', keys: 'قرض تمويل ربح قسط loan' },
 ];
