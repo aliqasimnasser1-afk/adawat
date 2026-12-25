@@ -1,0 +1,17 @@
+// تحميل مكتبة pdf-lib عند الحاجة فقط، وفتح الملفات مع رسائل واضحة
+import { userError } from './ui.js';
+
+export const pdfLib = () => import('../vendor/pdf-lib.js');
+export const PDF_ACCEPT = 'application/pdf,.pdf';
+
+export async function openPdf(file) {
+  const { PDFDocument } = await pdfLib();
+  try {
+    return await PDFDocument.load(await file.arrayBuffer());
+  } catch (e) {
+    throw userError(/encrypted/i.test(e.message)
+      ? `الملف ${file.name} محمي بكلمة مرور. أزل الحماية ثم جرّب مرة أخرى.`
+      : `تعذّر فتح ${file.name}. تأكد أنه ملف PDF سليم.`);
+  }
+}
+export const PAGE = ['صفحة', 'صفحتان', 'صفحات', 'صفحة'];
