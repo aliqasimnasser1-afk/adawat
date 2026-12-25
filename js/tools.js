@@ -87,4 +87,5 @@ export const TOOLS = [
   { slug: 'timer', cat: 'date', mark: '5:00', name: 'مؤقت', desc: 'تنبيه صوتي بعد مدة تختارها.', keys: 'منبه طبخ مذاكرة timer' },
   { slug: 'gpa', cat: 'calc', mark: '4.8', name: 'حساب المعدل الجامعي', desc: 'المعدل الفصلي والتراكمي من 5 أو من 4.', keys: 'جامعة ساعات تراكمي فصلي gpa' },
   { slug: 'weighted-grade', cat: 'calc', mark: '80%', name: 'حساب النسبة الموزونة', desc: 'نسبتك من درجات لها أوزان مختلفة.', keys: 'موزونة قدرات تحصيلي ثانوي weighted' },
+  { slug: 'average', cat: 'calc', mark: 'م', name: 'المتوسط والوسيط', desc: 'المتوسط والوسيط والمنوال والانحراف المعياري.', keys: 'احصاء معدل وسط statistics mean median' },
 ];
