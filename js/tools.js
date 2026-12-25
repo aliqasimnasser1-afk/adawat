@@ -84,4 +84,5 @@ export const TOOLS = [
   { slug: 'due-date', cat: 'date', mark: 'حمل', name: 'موعد الولادة المتوقع', desc: 'الموعد التقريبي وأسبوع الحمل الحالي.', keys: 'حامل اسبوع طفل pregnancy' },
   { slug: 'calendar-event', cat: 'date', mark: 'موعد', name: 'ملف موعد للتقويم', desc: 'ملف يضيف الموعد إلى تقويم الجوال أو الكمبيوتر.', keys: 'دعوة اجتماع ics calendar' },
   { slug: 'stopwatch', cat: 'date', mark: '0:00', name: 'ساعة إيقاف', desc: 'قياس الوقت مع تسجيل اللفات.', keys: 'كرونومتر رياضة stopwatch lap' },
+  { slug: 'timer', cat: 'date', mark: '5:00', name: 'مؤقت', desc: 'تنبيه صوتي بعد مدة تختارها.', keys: 'منبه طبخ مذاكرة timer' },
 ];
