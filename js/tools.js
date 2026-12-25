@@ -76,4 +76,5 @@ export const TOOLS = [
   { slug: 'date-info', cat: 'date', mark: 'الجمعة', name: 'معلومات التاريخ', desc: 'يوم الأسبوع ورقم الأسبوع واليوم في السنة.', keys: 'اي يوم رقم الاسبوع week number' },
   { slug: 'countdown', cat: 'date', mark: 'باقي', name: 'العد التنازلي', desc: 'الوقت المتبقي على مناسبة، مع رابط تشاركه.', keys: 'عداد موعد زواج اختبار سفر countdown' },
   { slug: 'hijri-events', cat: 'date', mark: 'رمضان', name: 'المناسبات الهجرية', desc: 'كم باقي على رمضان والعيدين ويوم عرفة.', keys: 'عيد الفطر الاضحى عاشوراء ramadan eid' },
+  { slug: 'hijri-calendar', cat: 'date', mark: 'تقويم', name: 'التقويم الهجري', desc: 'شهر هجري كامل مع ما يقابله بالميلادي.', keys: 'ام القرى شهر رزنامة calendar' },
 ];
