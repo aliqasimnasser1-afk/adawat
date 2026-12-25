@@ -34,4 +34,5 @@ export const TOOLS = [
   { slug: 'pdf-rotate', cat: 'pdf', mark: '90°', name: 'تدوير PDF', desc: 'تدوير كل الصفحات أو صفحات محددة.', keys: 'لف قلب rotate' },
   { slug: 'qr', cat: 'misc', mark: 'QR', name: 'إنشاء رمز QR', desc: 'رمز لرابط أو نص أو شبكة واي فاي.', keys: 'باركود كيو ار wifi' },
   { slug: 'password', cat: 'misc', mark: '•••', name: 'إنشاء كلمة مرور', desc: 'كلمات مرور عشوائية وقوية.', keys: 'باسورد رقم سري password' },
+  { slug: 'color', cat: 'misc', mark: '#', name: 'الألوان والتباين', desc: 'تحويل اللون وفحص وضوح النص فوق الخلفية.', keys: 'hex rgb hsl contrast لون' },
 ];
