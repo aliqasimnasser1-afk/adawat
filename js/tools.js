@@ -75,4 +75,5 @@ export const TOOLS = [
   { slug: 'date-add', cat: 'date', mark: '+30', name: 'إضافة أيام إلى تاريخ', desc: 'التاريخ بعد مدة أو قبلها بالميلادي والهجري.', keys: 'جمع طرح مدة موعد add days' },
   { slug: 'date-info', cat: 'date', mark: 'الجمعة', name: 'معلومات التاريخ', desc: 'يوم الأسبوع ورقم الأسبوع واليوم في السنة.', keys: 'اي يوم رقم الاسبوع week number' },
   { slug: 'countdown', cat: 'date', mark: 'باقي', name: 'العد التنازلي', desc: 'الوقت المتبقي على مناسبة، مع رابط تشاركه.', keys: 'عداد موعد زواج اختبار سفر countdown' },
+  { slug: 'hijri-events', cat: 'date', mark: 'رمضان', name: 'المناسبات الهجرية', desc: 'كم باقي على رمضان والعيدين ويوم عرفة.', keys: 'عيد الفطر الاضحى عاشوراء ramadan eid' },
 ];
