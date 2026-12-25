@@ -64,4 +64,5 @@ export const TOOLS = [
   { slug: 'overtime', cat: 'money', mark: '+50%', name: 'حاسبة العمل الإضافي', desc: 'أجر الساعات الإضافية من الراتب.', keys: 'اوفرتايم ساعات دوام overtime' },
   { slug: 'split-bill', cat: 'money', mark: '÷4', name: 'تقسيم الفاتورة', desc: 'نصيب كل شخص مع البقشيش.', keys: 'قطة مطعم حساب tip split' },
   { slug: 'profit-margin', cat: 'money', mark: 'ربح', name: 'هامش الربح', desc: 'سعر البيع والربح من التكلفة والهامش.', keys: 'تجارة تسعير margin markup' },
+  { slug: 'savings', cat: 'money', mark: 'نمو', name: 'حاسبة الادخار', desc: 'نمو المدخرات الشهرية مع العائد السنوي.', keys: 'استثمار فائدة مركبة توفير compound' },
 ];
