@@ -54,4 +54,5 @@ export const TOOLS = [
   { slug: 'sms-counter', cat: 'text', mark: 'SMS', name: 'حاسبة رسائل SMS', desc: 'عدد الرسائل التي يحتاجها النص وكم بقي من الحروف.', keys: 'رسالة جوال تكلفة sms' },
   { slug: 'hidden-chars', cat: 'text', mark: '؟', name: 'كشف الحروف المخفية', desc: 'إظهار الرموز غير المرئية التي تسبب مشاكل في النص.', keys: 'مسافة صفرية يونيكود unicode zero width' },
   { slug: 'abjad', cat: 'text', mark: 'أبجد', name: 'حساب الجمّل', desc: 'قيمة الكلمات بالحروف الأبجدية.', keys: 'ابجد هوز حروف ارقام abjad' },
+  { slug: 'arabic-names', cat: 'text', mark: 'علي Ali', name: 'كتابة الأسماء بالإنجليزي', desc: 'تحويل الأسماء العربية إلى حروف إنجليزية.', keys: 'ترجمة اسم جواز transliteration' },
 ];
