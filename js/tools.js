@@ -93,4 +93,5 @@ export const TOOLS = [
   { slug: 'scientific', cat: 'calc', mark: '√', name: 'آلة حاسبة علمية', desc: 'جذور وأسس ودوال مثلثية مع كتابة المعادلة كاملة.', keys: 'حاسبة جيب لوغاريتم calculator scientific' },
   { slug: 'qibla', cat: 'calc', mark: 'القبلة', name: 'اتجاه القبلة', desc: 'زاوية القبلة من الشمال والمسافة إلى مكة.', keys: 'كعبة صلاة بوصلة qibla' },
   { slug: 'image-watermark', cat: 'image', mark: 'حقوق', name: 'علامة مائية على الصور', desc: 'كتابة اسمك أو حسابك فوق الصورة.', keys: 'حقوق توقيع كتابة watermark' },
+  { slug: 'image-metadata', cat: 'image', mark: 'GPS', name: 'إزالة بيانات الصورة', desc: 'كشف الموقع والجهاز المخفي في الصورة وحذفه.', keys: 'خصوصية exif موقع metadata' },
 ];
