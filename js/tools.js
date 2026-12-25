@@ -27,4 +27,5 @@ export const TOOLS = [
   { slug: 'image-compress', cat: 'image', mark: 'KB', name: 'ضغط الصور', desc: 'تصغير حجم عدة صور مع اختيار الجودة.', keys: 'تقليل حجم compress jpg' },
   { slug: 'image-resize', cat: 'image', mark: 'px', name: 'تغيير مقاس الصور', desc: 'تغيير العرض والارتفاع مع الحفاظ على التناسب.', keys: 'ابعاد تصغير تكبير resize' },
   { slug: 'image-convert', cat: 'image', mark: 'JPG', name: 'تحويل صيغة الصور', desc: 'التحويل بين JPG وPNG وWebP.', keys: 'صيغة convert png webp' },
+  { slug: 'image-crop', cat: 'image', mark: '1:1', name: 'قص الصور', desc: 'قص حر أو بنسب جاهزة للستوري والمنشورات.', keys: 'اقتصاص انستقرام crop' },
 ];
