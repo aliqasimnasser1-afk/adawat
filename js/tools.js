@@ -90,4 +90,5 @@ export const TOOLS = [
   { slug: 'average', cat: 'calc', mark: 'م', name: 'المتوسط والوسيط', desc: 'المتوسط والوسيط والمنوال والانحراف المعياري.', keys: 'احصاء معدل وسط statistics mean median' },
   { slug: 'rule-of-three', cat: 'calc', mark: 'س = ؟', name: 'قاعدة الثلاثة', desc: 'إيجاد القيمة المجهولة في التناسب.', keys: 'تناسب طردي عكسي نسبة proportion' },
   { slug: 'fractions', cat: 'calc', mark: '½', name: 'حاسبة الكسور', desc: 'جمع الكسور وطرحها وضربها وقسمتها مع التبسيط.', keys: 'كسر عدد كسري بسط مقام fraction' },
+  { slug: 'scientific', cat: 'calc', mark: '√', name: 'آلة حاسبة علمية', desc: 'جذور وأسس ودوال مثلثية مع كتابة المعادلة كاملة.', keys: 'حاسبة جيب لوغاريتم calculator scientific' },
 ];
