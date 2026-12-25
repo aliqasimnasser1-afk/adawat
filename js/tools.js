@@ -31,4 +31,5 @@ export const TOOLS = [
   { slug: 'images-to-pdf', cat: 'pdf', mark: 'صور', name: 'الصور إلى PDF', desc: 'جمع عدة صور في ملف PDF واحد.', keys: 'تحويل مسح مستند jpg to pdf' },
   { slug: 'pdf-merge', cat: 'pdf', mark: '1+1', name: 'دمج PDF', desc: 'جمع عدة ملفات في ملف واحد بالترتيب الذي تختاره.', keys: 'توحيد ضم merge' },
   { slug: 'pdf-extract', cat: 'pdf', mark: '1-3', name: 'استخراج صفحات PDF', desc: 'حفظ صفحات محددة في ملف جديد.', keys: 'تقسيم فصل حذف split extract' },
+  { slug: 'pdf-rotate', cat: 'pdf', mark: '90°', name: 'تدوير PDF', desc: 'تدوير كل الصفحات أو صفحات محددة.', keys: 'لف قلب rotate' },
 ];
