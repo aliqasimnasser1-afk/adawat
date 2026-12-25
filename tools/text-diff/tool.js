@@ -1,0 +1,29 @@
+import { h, fields, message } from '../../js/ui.js';
+import { diff } from './logic.js';
+
+export default function mount(root) {
+  const area = (id, label) => {
+    const el = h('textarea', { id, rows: '9', dir: 'auto', oninput: () => update() });
+    return [el, h('div', { class: 'field' }, h('label', { for: id }, label), el)];
+  };
+  const [a, boxA] = area('a', 'النص القديم');
+  const [b, boxB] = area('b', 'النص الجديد');
+  const out = h('div', { class: 'result diff', dir: 'auto', 'aria-live': 'polite' });
+  const form = fields([{ id: 'by', type: 'choice', label: 'المقارنة حسب', options: [['word', 'الكلمات'], ['line', 'الأسطر']] }], () => update());
+  const update = () => {
+    if (!a.value && !b.value) return out.replaceChildren(message('الصق النصين وتظهر الفروق هنا.'));
+    const parts = diff(a.value, b.value, form.read().by);
+    if (!parts) return out.replaceChildren(message('النصان طويلان جدًا للمقارنة بالكلمات. اختر المقارنة حسب الأسطر أو قسّم النص.', 'error'));
+    if (parts.every((p) => p.type === 'same')) return out.replaceChildren(message('النصان متطابقان.'));
+    out.replaceChildren(
+      h('p', { class: 'note' }, h('ins', {}, 'مضاف'), ' ', h('del', {}, 'محذوف')),
+      h('div', { class: 'diff-text' }, parts.map((p) => (p.type === 'same' ? p.text : h(p.type === 'add' ? 'ins' : 'del', {}, p.text)))));
+  };
+  root.append(h('style', {}, `
+    .diff-text { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 12px; line-height: 2.1; }
+    .diff ins, .diff del { padding: 2px 4px; border-radius: 4px; color: #101b3d; }
+    .diff ins { background: #8fe3c3; text-decoration: none; }
+    .diff del { background: #ffb3a1; }`),
+  form.root, h('div', { class: 'split' }, boxA, boxB), out);
+  update();
+}
