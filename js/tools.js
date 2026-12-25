@@ -51,4 +51,5 @@ export const TOOLS = [
   { slug: 'wrap-lines', cat: 'text', mark: '« »', name: 'إضافة نص لكل سطر', desc: 'إضافة كلمة أو رمز في بداية كل سطر أو نهايته.', keys: 'بادئة لاحقة prefix suffix' },
   { slug: 'extract-data', cat: 'text', mark: '@', name: 'استخراج الروابط والأرقام', desc: 'سحب الإيميلات والروابط والأرقام من أي نص.', keys: 'بريد جوال هاشتاق منشن extract email' },
   { slug: 'split-text', cat: 'text', mark: '1/3', name: 'تقسيم النص الطويل', desc: 'تقسيم النص إلى أجزاء مرقمة بحد أقصى للحروف.', keys: 'ثريد تغريدة رسائل thread' },
+  { slug: 'sms-counter', cat: 'text', mark: 'SMS', name: 'حاسبة رسائل SMS', desc: 'عدد الرسائل التي يحتاجها النص وكم بقي من الحروف.', keys: 'رسالة جوال تكلفة sms' },
 ];
