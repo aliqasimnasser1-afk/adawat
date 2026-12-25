@@ -70,4 +70,5 @@ export const TOOLS = [
   { slug: 'fuel-cost', cat: 'money', mark: '⛽', name: 'تكلفة البنزين', desc: 'تكلفة وقود الرحلة حسب المسافة واستهلاك السيارة.', keys: 'وقود سفر سيارة لتر fuel petrol' },
   { slug: 'electricity', cat: 'money', mark: 'كيلوواط', name: 'استهلاك الكهرباء', desc: 'تكلفة تشغيل أي جهاز في الشهر.', keys: 'فاتورة مكيف واط kwh electricity' },
   { slug: 'freelance-rate', cat: 'money', mark: 'ساعة', name: 'سعر ساعة العمل الحر', desc: 'السعر الذي يغطي دخلك ومصاريفك وأيام إجازتك.', keys: 'فريلانس مستقل تسعير freelance hourly' },
+  { slug: 'iban', cat: 'money', mark: 'IBAN', name: 'التحقق من الآيبان', desc: 'فحص صحة رقم الآيبان ومعرفة البنك السعودي.', keys: 'ايبان حساب بنكي بنك iban' },
 ];
