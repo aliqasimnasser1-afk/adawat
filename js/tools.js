@@ -23,4 +23,5 @@ export const TOOLS = [
   { slug: 'date-diff', cat: 'calc', mark: '7 أيام', name: 'الفرق بين تاريخين', desc: 'عدد الأيام والأسابيع وأيام العمل بين تاريخين.', keys: 'مدة ايام عمل days between' },
   { slug: 'hijri', cat: 'calc', mark: 'هـ م', name: 'تحويل هجري وميلادي', desc: 'تحويل التاريخ في الاتجاهين حسب تقويم أم القرى.', keys: 'تقويم ام القرى hijri gregorian' },
   { slug: 'unit-converter', cat: 'calc', mark: 'كم', name: 'تحويل الوحدات', desc: 'الطول والوزن والحرارة والمساحة والحجم والسرعة والبيانات.', keys: 'متر قدم كيلو رطل ميل units' },
+  { slug: 'bmi', cat: 'calc', mark: 'كجم', name: 'مؤشر كتلة الجسم', desc: 'المؤشر ونطاق الوزن المناسب لطولك.', keys: 'وزن طول سمنة bmi' },
 ];
