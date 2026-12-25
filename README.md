@@ -8,7 +8,7 @@
 
 [**افتح الموقع**](https://aliqasimnasser1-afk.github.io/adawat/)
 
-<img src="docs/screenshot.png" width="820" alt="الصفحة الرئيسية وفيها الأدوات معلقة على لوحة عدة زرقاء">
+<img src="docs/screenshot.png" width="820" alt="الصفحة الرئيسية وفيها البحث وأقسام الأدوات">
 
 </div>
 
