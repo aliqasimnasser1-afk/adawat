@@ -45,4 +45,5 @@ export const TOOLS = [
   { slug: 'word-frequency', cat: 'text', mark: '×7', name: 'تكرار الكلمات', desc: 'أكثر الكلمات ورودًا في النص وعدد مرات كل كلمة.', keys: 'احصاء كلمات مفتاحية seo frequency' },
   { slug: 'slugify', cat: 'text', mark: 'a-b', name: 'عنوان الرابط', desc: 'تحويل العنوان إلى رابط نظيف يدعم العربية.', keys: 'سلق مقال مدونة slug url' },
   { slug: 'keyboard-fix', cat: 'text', mark: 'ض Q', name: 'تصحيح لغة الكيبورد', desc: 'إرجاع النص الذي كُتب ولغة الكيبورد غلط.', keys: 'لوحة مفاتيح لخبطة عربي انجليزي keyboard layout' },
+  { slug: 'join-lines', cat: 'text', mark: 'أ، ب', name: 'دمج الأسطر وتقسيمها', desc: 'تحويل القائمة إلى سطر واحد بفواصل، أو العكس.', keys: 'فاصلة قائمة اكسل join split comma' },
 ];
