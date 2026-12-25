@@ -16,4 +16,5 @@ export const TOOLS = [
   { slug: 'text-diff', cat: 'text', mark: 'أ ≠ ب', name: 'مقارنة نصين', desc: 'إظهار الكلمات المضافة والمحذوفة بين نسختين.', keys: 'فرق اختلاف diff compare' },
   { slug: 'number-to-words', cat: 'text', mark: 'مئة', name: 'تفقيط الأرقام', desc: 'كتابة المبالغ بالحروف للشيكات والفواتير.', keys: 'كتابة رقم حروف شيك ريال tafqit' },
   { slug: 'vat', cat: 'calc', mark: '15%', name: 'ضريبة القيمة المضافة', desc: 'إضافة الضريبة إلى السعر أو استخراجها منه.', keys: 'فاتورة vat tax زكاة' },
+  { slug: 'percentage', cat: 'calc', mark: '%', name: 'النسبة المئوية', desc: 'حساب نسبة من رقم، أو نسبة التغير بين رقمين.', keys: 'بالمئة زيادة نقص percent' },
 ];
