@@ -80,4 +80,5 @@ export const TOOLS = [
   { slug: 'time-diff', cat: 'date', mark: '8:30', name: 'الفرق بين وقتين', desc: 'مدة الدوام أو الموعد بين ساعتين مع خصم الراحة.', keys: 'ساعات عمل وردية time difference' },
   { slug: 'time-sum', cat: 'date', mark: '1:30+', name: 'جمع الأوقات', desc: 'جمع مدد مثل 1:30 و2:45 في مجموع واحد.', keys: 'ساعات دقائق تايم شيت sum time' },
   { slug: 'world-clock', cat: 'date', mark: 'GMT', name: 'الوقت في مدن العالم', desc: 'كم الساعة الآن في مدن أخرى، أو في وقت تختاره.', keys: 'توقيت فرق الوقت اجتماع time zone' },
+  { slug: 'unix-time', cat: 'date', mark: '1970', name: 'تحويل Unix Time', desc: 'تحويل الطابع الزمني إلى تاريخ والعكس.', keys: 'timestamp epoch برمجة' },
 ];
