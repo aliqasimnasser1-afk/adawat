@@ -56,4 +56,5 @@ export const TOOLS = [
   { slug: 'abjad', cat: 'text', mark: 'أبجد', name: 'حساب الجمّل', desc: 'قيمة الكلمات بالحروف الأبجدية.', keys: 'ابجد هوز حروف ارقام abjad' },
   { slug: 'arabic-names', cat: 'text', mark: 'علي Ali', name: 'كتابة الأسماء بالإنجليزي', desc: 'تحويل الأسماء العربية إلى حروف إنجليزية.', keys: 'ترجمة اسم جواز transliteration' },
   { slug: 'lorem', cat: 'text', mark: 'لوريم', name: 'نص عربي تجريبي', desc: 'فقرات جاهزة لتعبئة التصاميم قبل المحتوى الحقيقي.', keys: 'لوريم ايبسوم تصميم placeholder lorem' },
+  { slug: 'markdown', cat: 'text', mark: '#', name: 'معاينة Markdown', desc: 'كتابة Markdown ورؤية النتيجة ونسخ HTML.', keys: 'محرر readme تنسيق' },
 ];
