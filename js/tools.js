@@ -60,4 +60,5 @@ export const TOOLS = [
   { slug: 'zakat', cat: 'money', mark: '2.5%', name: 'حاسبة زكاة المال', desc: 'النصاب ومقدار الزكاة على النقد والذهب والتجارة.', keys: 'زكاة نصاب ذهب zakat' },
   { slug: 'gold', cat: 'money', mark: '21', name: 'حاسبة الذهب', desc: 'سعر القطعة حسب الوزن والعيار مع المصنعية والضريبة.', keys: 'عيار جرام سعر ذهب gold karat' },
   { slug: 'end-of-service', cat: 'money', mark: 'نهاية', name: 'مكافأة نهاية الخدمة', desc: 'تقدير المكافأة حسب نظام العمل السعودي.', keys: 'استقالة فصل مكافأة موظف' },
+  { slug: 'net-salary', cat: 'money', mark: 'راتب', name: 'صافي الراتب', desc: 'الراتب بعد خصم التأمينات والخصومات الأخرى.', keys: 'تأمينات اجتماعية gosi salary' },
 ];
