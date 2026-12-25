@@ -62,4 +62,5 @@ export const TOOLS = [
   { slug: 'end-of-service', cat: 'money', mark: 'نهاية', name: 'مكافأة نهاية الخدمة', desc: 'تقدير المكافأة حسب نظام العمل السعودي.', keys: 'استقالة فصل مكافأة موظف' },
   { slug: 'net-salary', cat: 'money', mark: 'راتب', name: 'صافي الراتب', desc: 'الراتب بعد خصم التأمينات والخصومات الأخرى.', keys: 'تأمينات اجتماعية gosi salary' },
   { slug: 'overtime', cat: 'money', mark: '+50%', name: 'حاسبة العمل الإضافي', desc: 'أجر الساعات الإضافية من الراتب.', keys: 'اوفرتايم ساعات دوام overtime' },
+  { slug: 'split-bill', cat: 'money', mark: '÷4', name: 'تقسيم الفاتورة', desc: 'نصيب كل شخص مع البقشيش.', keys: 'قطة مطعم حساب tip split' },
 ];
