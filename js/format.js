@@ -1,4 +1,6 @@
 // دوال مشتركة لقراءة الأرقام وعرضها ومقارنة النصوص العربية
+import { t, isEn } from './i18n.js';
+
 const DIGITS = { '٠': 0, '١': 1, '٢': 2, '٣': 3, '٤': 4, '٥': 5, '٦': 6, '٧': 7, '٨': 8, '٩': 9, '۰': 0, '۱': 1, '۲': 2, '۳': 3, '۴': 4, '۵': 5, '۶': 6, '۷': 7, '۸': 8, '۹': 9 };
 
 /** يقرأ الرقم سواء كُتب 1,250.5 أو ١٬٢٥٠٫٥. يرجع null للفارغ وNaN لغير الرقم. */
@@ -29,6 +31,7 @@ export function fileSize(bytes) {
 
 /** صيغة العدد مع المعدود: يوم واحد، يومان، 3 أيام، 11 يومًا */
 export function plural(n, [one, two, few, many]) {
+  if (isEn) return `${fmt(n)} ${n === 1 ? one : few}`;
   if (n === 1) return `${one} واحد${one.endsWith('ة') ? 'ة' : ''}`;
   if (n === 2) return two;
   const r = n % 100;
@@ -36,10 +39,10 @@ export function plural(n, [one, two, few, many]) {
   if (r >= 11) return `${fmt(n)} ${many}`;
   return `${fmt(n)} ${one}`;
 }
-export const DAY = ['يوم', 'يومان', 'أيام', 'يومًا'];
-export const WEEK = ['أسبوع', 'أسبوعان', 'أسابيع', 'أسبوعًا'];
-export const MONTH = ['شهر', 'شهران', 'أشهر', 'شهرًا'];
-export const YEAR = ['سنة', 'سنتان', 'سنوات', 'سنة'];
+export const DAY = [t('يوم'), t('يومان'), t('أيام'), t('يومًا')];
+export const WEEK = [t('أسبوع'), t('أسبوعان'), t('أسابيع'), t('أسبوعًا')];
+export const MONTH = [t('شهر'), t('شهران'), t('أشهر'), t('شهرًا')];
+export const YEAR = [t('سنة'), t('سنتان'), t('سنوات'), t('سنة')];
 
 /** يوحّد أشكال الحروف عشان البحث يلقى «احمد» و«أحمد» */
 export const normalize = (s) => s.toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/\s+/g, ' ').trim();

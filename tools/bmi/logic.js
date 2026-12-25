@@ -1,6 +1,7 @@
 import { round } from '../../js/format.js';
+import { t } from '../../js/i18n.js';
 
-const LEVELS = [[18.5, 'أقل من الطبيعي'], [25, 'طبيعي'], [30, 'زيادة في الوزن'], [Infinity, 'سمنة']];
+const LEVELS = [[18.5, t('أقل من الطبيعي')], [25, t('طبيعي')], [30, t('زيادة في الوزن')], [Infinity, t('سمنة')]];
 
 export function bmi(kg, cm) {
   const m2 = (cm / 100) ** 2;

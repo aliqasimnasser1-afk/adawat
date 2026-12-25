@@ -1,3 +1,4 @@
+import { t } from '../../js/i18n.js';
 const escape = (s) => s.replace(/[\\^$.*+?()[\]{}|]/g, '\\$&');
 
 /** يرجع { text, count } أو { error } */
@@ -9,7 +10,7 @@ export function findReplace(text, { find, replace = '', regex = false, matchCase
   try {
     re = new RegExp(source, `gu${matchCase ? '' : 'i'}${regex ? 'm' : ''}`);
   } catch {
-    return { error: 'صيغة التعبير النمطي غير صحيحة. راجع الأقواس والرموز.' };
+    return { error: t('صيغة التعبير النمطي غير صحيحة. راجع الأقواس والرموز.') };
   }
   const count = [...text.matchAll(re)].length;
   const to = regex ? replace.replace(/\\n/g, '\n').replace(/\\t/g, '\t') : () => replace;

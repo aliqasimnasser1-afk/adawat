@@ -1,10 +1,11 @@
 import { toNumber } from '../../js/format.js';
+import { t } from '../../js/i18n.js';
 
 export function parseList(text) {
   const nums = [];
-  for (const t of text.split(/[\s،;]+|,(?!\d{3}(?!\d))/).filter(Boolean)) {
-    const n = toNumber(t);
-    if (Number.isNaN(n)) return { error: `«${t}» ليس رقمًا.` };
+  for (const word of text.split(/[\s،;]+|,(?!\d{3}(?!\d))/).filter(Boolean)) {
+    const n = toNumber(word);
+    if (Number.isNaN(n)) return { error: t`«${word}» ليس رقمًا.` };
     nums.push(n);
   }
   return { nums };

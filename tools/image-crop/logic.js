@@ -1,4 +1,5 @@
-export const RATIOS = [['free', 'حر'], ['1:1', 'مربع 1:1'], ['4:5', 'منشور 4:5'], ['9:16', 'ستوري 9:16'], ['16:9', 'عرضي 16:9']];
+import { t } from '../../js/i18n.js';
+export const RATIOS = [['free', t('حر')], ['1:1', t('مربع 1:1')], ['4:5', t('منشور 4:5')], ['9:16', t('ستوري 9:16')], ['16:9', t('عرضي 16:9')]];
 export const parseRatio = (s) => { if (s === 'free') return null; const [a, b] = s.split(':').map(Number); return a / b; };
 
 /** أكبر مستطيل بهذه النسبة في وسط الصورة */

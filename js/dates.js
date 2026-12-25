@@ -1,4 +1,5 @@
 // كل الحسابات بتوقيت UTC عشان ما يتغير اليوم حسب المنطقة الزمنية
+import { t } from './i18n.js';
 export const DAY_MS = 86400000;
 export const utc = (y, m, d) => { const t = new Date(0); t.setUTCFullYear(y, m - 1, d); return t; };
 export const parseISO = (s) => {
@@ -27,9 +28,9 @@ export function diffYMD(a, b) {
 }
 
 const HIJRI = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', { timeZone: 'UTC', year: 'numeric', month: 'numeric', day: 'numeric' });
-export const HIJRI_MONTHS = ['محرم', 'صفر', 'ربيع الأول', 'ربيع الآخر', 'جمادى الأولى', 'جمادى الآخرة', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'];
-export const GREG_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
-export const WEEKDAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+export const HIJRI_MONTHS = [t('محرم'), t('صفر'), t('ربيع الأول'), t('ربيع الآخر'), t('جمادى الأولى'), t('جمادى الآخرة'), t('رجب'), t('شعبان'), t('رمضان'), t('شوال'), t('ذو القعدة'), t('ذو الحجة')];
+export const GREG_MONTHS = [t('يناير'), t('فبراير'), t('مارس'), t('أبريل'), t('مايو'), t('يونيو'), t('يوليو'), t('أغسطس'), t('سبتمبر'), t('أكتوبر'), t('نوفمبر'), t('ديسمبر')];
+export const WEEKDAYS = [t('الأحد'), t('الاثنين'), t('الثلاثاء'), t('الأربعاء'), t('الخميس'), t('الجمعة'), t('السبت')];
 
 export function toHijri(date) {
   const p = Object.fromEntries(HIJRI.formatToParts(date).map((x) => [x.type, x.value]));
@@ -45,5 +46,5 @@ export function fromHijri(y, m, d) {
   }
   return null;
 }
-export const hijriText = ({ y, m, d }) => `${d} ${HIJRI_MONTHS[m - 1]} ${y} هـ`;
-export const gregText = (d) => `${d.getUTCDate()} ${GREG_MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()} م`;
+export const hijriText = ({ y, m, d }) => t`${d} ${HIJRI_MONTHS[m - 1]} ${y} هـ`;
+export const gregText = (d) => t`${d.getUTCDate()} ${GREG_MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()} م`;

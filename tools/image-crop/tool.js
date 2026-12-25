@@ -2,16 +2,17 @@ import { h, dropzone, fields, actionButton, download, message } from '../../js/u
 import { loadImage, render, FORMATS, IMAGE_ACCEPT } from '../../js/image.js';
 import { rename } from '../../js/names.js';
 import { RATIOS, parseRatio, centered, moveBox, resizeBox, toPixels } from './logic.js';
+import { t } from '../../js/i18n.js';
 
-const CORNERS = { nw: 'أعلى اليسار', ne: 'أعلى اليمين', sw: 'أسفل اليسار', se: 'أسفل اليمين' };
+const CORNERS = { nw: t('أعلى اليسار'), ne: t('أعلى اليمين'), sw: t('أسفل اليسار'), se: t('أسفل اليمين') };
 
 export default function mount(root) {
   let bitmap = null;
   let file = null;
   let box = null;
-  const canvas = h('canvas', { 'aria-label': 'الصورة' });
-  const frame = h('div', { class: 'crop-box', tabindex: '0', role: 'group', 'aria-label': 'إطار القص. حرّكه بالأسهم.' },
-    Object.entries(CORNERS).map(([k, l]) => h('button', { type: 'button', class: `corner ${k}`, 'data-corner': k, 'aria-label': `زاوية ${l}. غيّر المقاس بالأسهم.` })));
+  const canvas = h('canvas', { 'aria-label': t('الصورة') });
+  const frame = h('div', { class: 'crop-box', tabindex: '0', role: 'group', 'aria-label': t('إطار القص. حرّكه بالأسهم.') },
+    Object.entries(CORNERS).map(([k, l]) => h('button', { type: 'button', class: `corner ${k}`, 'data-corner': k, 'aria-label': t`زاوية ${l}. غيّر المقاس بالأسهم.` })));
   const stage = h('div', { class: 'crop-stage', dir: 'ltr' }, canvas, frame);
   const size = h('p', { class: 'message idle', 'aria-live': 'polite' });
   const problem = h('div');
@@ -20,9 +21,9 @@ export default function mount(root) {
   const draw = () => {
     Object.assign(frame.style, { left: `${(box.x / bitmap.width) * 100}%`, top: `${(box.y / bitmap.height) * 100}%`, width: `${(box.w / bitmap.width) * 100}%`, height: `${(box.h / bitmap.height) * 100}%` });
     const p = toPixels(box, bitmap.width, bitmap.height);
-    size.textContent = `المقاس بعد القص: ${p.w} × ${p.h} بكسل`;
+    size.textContent = t`المقاس بعد القص: ${p.w} × ${p.h} بكسل`;
   };
-  const form = fields([{ id: 'ratio', type: 'choice', label: 'النسبة', options: RATIOS }], () => { box = centered(bitmap.width, bitmap.height, ratio()); draw(); });
+  const form = fields([{ id: 'ratio', type: 'choice', label: t('النسبة'), options: RATIOS }], () => { box = centered(bitmap.width, bitmap.height, ratio()); draw(); });
 
   frame.addEventListener('pointerdown', (e) => {
     e.preventDefault();
@@ -65,12 +66,12 @@ export default function mount(root) {
     draw();
   });
 
-  const { btn, status } = actionButton('قص وتنزيل', 'جارٍ القص...', async () => {
+  const { btn, status } = actionButton(t('قص وتنزيل'), t('جارٍ القص...'), async () => {
     const crop = toPixels(box, bitmap.width, bitmap.height);
     const type = FORMATS[file.type] ? file.type : 'image/png';
-    download(await render(bitmap, { width: crop.w, height: crop.h, crop, type, quality: 0.95 }), rename(file.name, 'مقصوصة', FORMATS[type]));
-    return 'نُزّلت الصورة المقصوصة.';
-  });
+    download(await render(bitmap, { width: crop.w, height: crop.h, crop, type, quality: 0.95 }), rename(file.name, t('مقصوصة'), FORMATS[type]));
+    return t('نُزّلت الصورة المقصوصة.');
+  }, 'crop');
   const editor = h('div', { class: 'work-inner', hidden: true }, form.root, stage, size, h('div', { class: 'actions' }, btn), status);
 
   root.append(h('style', {}, `
@@ -84,7 +85,7 @@ export default function mount(root) {
     .corner.se { right: -4px; bottom: -4px; cursor: nwse-resize; background-position: 12px 12px; }
     .corner { background-repeat: no-repeat; }`),
   dropzone({
-    accept: IMAGE_ACCEPT, label: 'اختر صورة', onFiles: async ([f]) => {
+    accept: IMAGE_ACCEPT, label: t('اختر صورة'), onFiles: async ([f]) => {
       problem.replaceChildren();
       try {
         const next = await loadImage(f);

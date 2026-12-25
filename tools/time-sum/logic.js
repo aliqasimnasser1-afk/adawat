@@ -1,3 +1,4 @@
+import { t } from '../../js/i18n.js';
 const latin = (s) => s.replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
 
 /** كل سطر أو فاصلة مدة: 1:30 أو 1:30:15 أو 45 (دقائق)، والسالب يُطرح. الناتج بالثواني */
@@ -6,7 +7,7 @@ export function sumTimes(text) {
   let count = 0;
   for (const raw of latin(text).split(/[\n,،+]+/).map((x) => x.trim()).filter(Boolean)) {
     const m = /^(-?)\s*(\d+)(?::([0-5]?\d))?(?::([0-5]?\d))?$/.exec(raw);
-    if (!m) return { error: `لم نفهم «${raw}». اكتبها مثل 1:30.` };
+    if (!m) return { error: t`لم نفهم «${raw}». اكتبها مثل 1:30.` };
     const s = m[3] == null ? +m[2] * 60 : +m[2] * 3600 + +m[3] * 60 + +(m[4] || 0);
     total += m[1] ? -s : s;
     count++;

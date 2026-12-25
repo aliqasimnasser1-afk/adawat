@@ -1,3 +1,4 @@
+import { t } from '../../js/i18n.js';
 const ascii = (b, from, len) => String.fromCharCode(...b.subarray(from, from + len));
 
 /** يقرأ وسوم EXIF المهمة من كتلة TIFF */
@@ -51,14 +52,14 @@ function jpeg(b) {
     if (b[i] !== 0xFF) return null;
     const m = b[i + 1];
     if (m === 0xFF) { i++; continue; }
-    if (m === 0xD9) { keep.push(b.subarray(i, i + 2)); if (b.length > i + 2) found.push('بيانات بعد نهاية الصورة'); break; } // مثل فيديو الصور الحية
+    if (m === 0xD9) { keep.push(b.subarray(i, i + 2)); if (b.length > i + 2) found.push(t('بيانات بعد نهاية الصورة')); break; } // مثل فيديو الصور الحية
     const end = i + 2 + ((b[i + 2] << 8) | b[i + 3]);
     if (end > b.length) return null;
     const seg = b.subarray(i, end);
     const name = ascii(b, i + 4, Math.min(12, end - i - 4));
     const drop = m === 0xFE || (m >= 0xE1 && m <= 0xEF && m !== 0xEE && !(m === 0xE2 && name.startsWith('ICC_PROFILE')));
     if (drop) {
-      if (m === 0xE1 && name.startsWith('Exif')) { found.push('EXIF'); try { info = readTiff(b.slice(i + 10, end)); } catch { info = {}; } } else found.push(m === 0xE1 ? 'XMP' : m === 0xFE ? 'تعليق' : m === 0xED ? 'IPTC' : `APP${m - 0xE0}`);
+      if (m === 0xE1 && name.startsWith('Exif')) { found.push('EXIF'); try { info = readTiff(b.slice(i + 10, end)); } catch { info = {}; } } else found.push(m === 0xE1 ? 'XMP' : m === 0xFE ? t('تعليق') : m === 0xED ? 'IPTC' : `APP${m - 0xE0}`);
     } else keep.push(seg);
     i = end;
     if (m === 0xDA) { // بيانات الصورة نفسها حتى العلامة التالية
@@ -82,7 +83,7 @@ function png(b) {
     if (end > b.length) return null;
     const type = ascii(b, i + 4, 4);
     if (['tEXt', 'zTXt', 'iTXt', 'eXIf', 'tIME'].includes(type)) {
-      found.push(type === 'eXIf' ? 'EXIF' : type === 'tIME' ? 'وقت التعديل' : 'نصوص مرفقة');
+      found.push(type === 'eXIf' ? 'EXIF' : type === 'tIME' ? t('وقت التعديل') : t('نصوص مرفقة'));
       if (type === 'eXIf') try { info = readTiff(b.slice(i + 8, end - 4)); } catch { info = {}; }
     } else keep.push(b.subarray(i, end));
     i = end;
