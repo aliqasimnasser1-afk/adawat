@@ -8,4 +8,5 @@ export const CATEGORIES = [
 ];
 
 export const TOOLS = [
+  { slug: 'word-counter', cat: 'text', mark: 'كلمة', name: 'عداد الكلمات', desc: 'عدد الكلمات والحروف والجمل ووقت القراءة.', keys: 'حساب احرف word count' },
 ];
