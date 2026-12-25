@@ -17,4 +17,5 @@ export const TOOLS = [
   { slug: 'number-to-words', cat: 'text', mark: 'مئة', name: 'تفقيط الأرقام', desc: 'كتابة المبالغ بالحروف للشيكات والفواتير.', keys: 'كتابة رقم حروف شيك ريال tafqit' },
   { slug: 'vat', cat: 'calc', mark: '15%', name: 'ضريبة القيمة المضافة', desc: 'إضافة الضريبة إلى السعر أو استخراجها منه.', keys: 'فاتورة vat tax زكاة' },
   { slug: 'percentage', cat: 'calc', mark: '%', name: 'النسبة المئوية', desc: 'حساب نسبة من رقم، أو نسبة التغير بين رقمين.', keys: 'بالمئة زيادة نقص percent' },
+  { slug: 'discount', cat: 'calc', mark: '−30%', name: 'حاسبة الخصم', desc: 'السعر بعد الخصم وبعد الخصم الإضافي.', keys: 'تخفيض عرض كوبون discount sale' },
 ];
