@@ -2,11 +2,12 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>تقسيم النص الطويل | أدوات</title>
   <meta name="description" content="تقسيم النص إلى أجزاء مرقمة بحد أقصى للحروف.">
   <link rel="canonical" href="https://aliqasimnasser1-afk.github.io/adawat/tools/split-text/">
-  <meta name="theme-color" content="#1d3fbb">
+  <meta name="theme-color" content="#1d3fbb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#182b87" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="أدوات">
@@ -17,18 +18,27 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
   <link rel="preload" href="../../fonts/readex-pro-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../fonts/lalezar-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../css/site.css">
+  <script>try { const t = localStorage.getItem('adawat-theme'); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
 </head>
 <body class="tool" data-tool="split-text">
-<header class="bar">
-  <a class="brand" href="../../">أدوات</a>
-  <nav aria-label="مسار الصفحة"><a href="../../#text">النصوص</a></nav>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../../"><img src="../../assets/icon.svg" width="40" height="40" alt=""><span>أدوات</span></a>
+    <nav class="sections" aria-label="الأقسام"><ul><li><a href="../../#text" aria-current="true">النصوص</a></li><li><a href="../../#money">المال والعمل</a></li><li><a href="../../#date">التواريخ والوقت</a></li><li><a href="../../#calc">الحاسبات</a></li><li><a href="../../#image">الصور</a></li><li><a href="../../#pdf">ملفات PDF</a></li><li><a href="../../#misc">أدوات تقنية</a></li></ul></nav>
+    <div class="top-acts">
+      <a class="round" href="../../#q" data-search-link aria-label="ابحث عن أداة"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button class="round" id="theme" type="button" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g></svg></button>
+    </div>
+  </div>
 </header>
-<main>
+<main id="main">
   <div class="tool-head">
-    <span class="tag-mark text" aria-hidden="true"><bdi>1/3</bdi></span>
+    <span class="plate text" aria-hidden="true"><bdi>1/3</bdi></span>
     <div>
       <h1>تقسيم النص الطويل</h1>
       <p>تقسيم النص إلى أجزاء مرقمة بحد أقصى للحروف.</p>
@@ -37,11 +47,31 @@
   <section id="work" class="work" aria-label="تقسيم النص الطويل">
     <noscript><p class="message error">فعّل JavaScript في المتصفح لتشغيل الأداة.</p></noscript>
   </section>
-  <aside id="near" class="near"></aside>
+  <section class="near" aria-labelledby="near-title">
+    <h2 id="near-title">أدوات من قسم النصوص</h2>
+    <ul class="cards">
+      <li><a class="card" href="../sms-counter/"><span class="plate text" aria-hidden="true"><bdi>SMS</bdi></span><span class="about"><strong>حاسبة رسائل SMS</strong><span class="desc">عدد الرسائل التي يحتاجها النص وكم بقي من الحروف.</span></span></a></li>
+      <li><a class="card" href="../hidden-chars/"><span class="plate text" aria-hidden="true"><bdi>؟</bdi></span><span class="about"><strong>كشف الحروف المخفية</strong><span class="desc">إظهار الرموز غير المرئية التي تسبب مشاكل في النص.</span></span></a></li>
+      <li><a class="card" href="../abjad/"><span class="plate text mid" aria-hidden="true"><bdi>أبجد</bdi></span><span class="about"><strong>حساب الجمّل</strong><span class="desc">قيمة الكلمات بالحروف الأبجدية.</span></span></a></li>
+      <li><a class="card" href="../arabic-names/"><span class="plate text long" aria-hidden="true"><bdi>علي Ali</bdi></span><span class="about"><strong>كتابة الأسماء بالإنجليزي</strong><span class="desc">تحويل الأسماء العربية إلى حروف إنجليزية.</span></span></a></li>
+      <li><a class="card" href="../lorem/"><span class="plate text long" aria-hidden="true"><bdi>لوريم</bdi></span><span class="about"><strong>نص عربي تجريبي</strong><span class="desc">فقرات جاهزة لتعبئة التصاميم قبل المحتوى الحقيقي.</span></span></a></li>
+      <li><a class="card" href="../markdown/"><span class="plate text" aria-hidden="true"><bdi>#</bdi></span><span class="about"><strong>معاينة Markdown</strong><span class="desc">كتابة Markdown ورؤية النتيجة ونسخ HTML.</span></span></a></li>
+    </ul>
+  </section>
 </main>
 <footer class="foot">
-  <p>كل الأدوات تعمل داخل متصفحك، وملفاتك لا تُرفع إلى أي مكان.</p>
-  <p><a href="https://github.com/aliqasimnasser1-afk/adawat">الكود على GitHub</a></p>
+  <div class="foot-in">
+    <div class="foot-brand">
+      <a class="brand" href="../../"><img src="../../assets/icon.svg" width="48" height="48" alt=""><span>أدوات</span></a>
+      <p>كل الأدوات تعمل داخل متصفحك، وملفاتك لا تُرفع إلى أي مكان.</p>
+    </div>
+    <nav aria-labelledby="foot-sections"><h2 id="foot-sections">الأقسام</h2><ul class="two"><li><a href="../../#text">النصوص</a></li><li><a href="../../#money">المال والعمل</a></li><li><a href="../../#date">التواريخ والوقت</a></li><li><a href="../../#calc">الحاسبات</a></li><li><a href="../../#image">الصور</a></li><li><a href="../../#pdf">ملفات PDF</a></li><li><a href="../../#misc">أدوات تقنية</a></li></ul></nav>
+    <nav aria-labelledby="foot-project"><h2 id="foot-project">المشروع</h2><ul>
+      <li><a href="https://github.com/aliqasimnasser1-afk/adawat">الكود على GitHub</a></li>
+      <li><a href="https://github.com/aliqasimnasser1-afk/adawat/issues/new">اقترح أداة أو بلّغ عن خطأ</a></li>
+      <li><a href="https://github.com/aliqasimnasser1-afk/adawat/blob/main/LICENSE">رخصة MIT المفتوحة</a></li>
+    </ul></nav>
+  </div>
 </footer>
 <script type="module" src="../../js/page.js"></script>
 </body>

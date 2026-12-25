@@ -2,11 +2,12 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>هدف الادخار | أدوات</title>
   <meta name="description" content="كم تدّخر كل شهر لتصل إلى مبلغ معين.">
   <link rel="canonical" href="https://aliqasimnasser1-afk.github.io/adawat/tools/savings-goal/">
-  <meta name="theme-color" content="#1d3fbb">
+  <meta name="theme-color" content="#1d3fbb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#182b87" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="أدوات">
@@ -17,18 +18,27 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../../manifest.webmanifest">
   <link rel="preload" href="../../fonts/readex-pro-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../fonts/lalezar-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../css/site.css">
+  <script>try { const t = localStorage.getItem('adawat-theme'); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
 </head>
 <body class="tool" data-tool="savings-goal">
-<header class="bar">
-  <a class="brand" href="../../">أدوات</a>
-  <nav aria-label="مسار الصفحة"><a href="../../#money">المال والعمل</a></nav>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="../../"><img src="../../assets/icon.svg" width="40" height="40" alt=""><span>أدوات</span></a>
+    <nav class="sections" aria-label="الأقسام"><ul><li><a href="../../#text">النصوص</a></li><li><a href="../../#money" aria-current="true">المال والعمل</a></li><li><a href="../../#date">التواريخ والوقت</a></li><li><a href="../../#calc">الحاسبات</a></li><li><a href="../../#image">الصور</a></li><li><a href="../../#pdf">ملفات PDF</a></li><li><a href="../../#misc">أدوات تقنية</a></li></ul></nav>
+    <div class="top-acts">
+      <a class="round" href="../../#q" data-search-link aria-label="ابحث عن أداة"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
+      <button class="round" id="theme" type="button" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g></svg></button>
+    </div>
+  </div>
 </header>
-<main>
+<main id="main">
   <div class="tool-head">
-    <span class="tag-mark money" aria-hidden="true"><bdi>هدف</bdi></span>
+    <span class="plate money" aria-hidden="true"><bdi>هدف</bdi></span>
     <div>
       <h1>هدف الادخار</h1>
       <p>كم تدّخر كل شهر لتصل إلى مبلغ معين.</p>
@@ -37,11 +47,31 @@
   <section id="work" class="work" aria-label="هدف الادخار">
     <noscript><p class="message error">فعّل JavaScript في المتصفح لتشغيل الأداة.</p></noscript>
   </section>
-  <aside id="near" class="near"></aside>
+  <section class="near" aria-labelledby="near-title">
+    <h2 id="near-title">أدوات من قسم المال والعمل</h2>
+    <ul class="cards">
+      <li><a class="card" href="../fuel-cost/"><span class="plate money" aria-hidden="true"><bdi>⛽</bdi></span><span class="about"><strong>تكلفة البنزين</strong><span class="desc">تكلفة وقود الرحلة حسب المسافة واستهلاك السيارة.</span></span></a></li>
+      <li><a class="card" href="../electricity/"><span class="plate money long" aria-hidden="true"><bdi>كيلوواط</bdi></span><span class="about"><strong>استهلاك الكهرباء</strong><span class="desc">تكلفة تشغيل أي جهاز في الشهر.</span></span></a></li>
+      <li><a class="card" href="../freelance-rate/"><span class="plate money mid" aria-hidden="true"><bdi>ساعة</bdi></span><span class="about"><strong>سعر ساعة العمل الحر</strong><span class="desc">السعر الذي يغطي دخلك ومصاريفك وأيام إجازتك.</span></span></a></li>
+      <li><a class="card" href="../iban/"><span class="plate money mid" aria-hidden="true"><bdi>IBAN</bdi></span><span class="about"><strong>التحقق من الآيبان</strong><span class="desc">فحص صحة رقم الآيبان ومعرفة البنك السعودي.</span></span></a></li>
+      <li><a class="card" href="../zatca-qr/"><span class="plate money long" aria-hidden="true"><bdi>فاتورة</bdi></span><span class="about"><strong>رمز الفاتورة الإلكترونية</strong><span class="desc">رمز QR للفاتورة المبسطة حسب متطلبات هيئة الزكاة.</span></span></a></li>
+      <li><a class="card" href="../vat/"><span class="plate money" aria-hidden="true"><bdi>15%</bdi></span><span class="about"><strong>ضريبة القيمة المضافة</strong><span class="desc">إضافة الضريبة إلى السعر أو استخراجها منه.</span></span></a></li>
+    </ul>
+  </section>
 </main>
 <footer class="foot">
-  <p>كل الأدوات تعمل داخل متصفحك، وملفاتك لا تُرفع إلى أي مكان.</p>
-  <p><a href="https://github.com/aliqasimnasser1-afk/adawat">الكود على GitHub</a></p>
+  <div class="foot-in">
+    <div class="foot-brand">
+      <a class="brand" href="../../"><img src="../../assets/icon.svg" width="48" height="48" alt=""><span>أدوات</span></a>
+      <p>كل الأدوات تعمل داخل متصفحك، وملفاتك لا تُرفع إلى أي مكان.</p>
+    </div>
+    <nav aria-labelledby="foot-sections"><h2 id="foot-sections">الأقسام</h2><ul class="two"><li><a href="../../#text">النصوص</a></li><li><a href="../../#money">المال والعمل</a></li><li><a href="../../#date">التواريخ والوقت</a></li><li><a href="../../#calc">الحاسبات</a></li><li><a href="../../#image">الصور</a></li><li><a href="../../#pdf">ملفات PDF</a></li><li><a href="../../#misc">أدوات تقنية</a></li></ul></nav>
+    <nav aria-labelledby="foot-project"><h2 id="foot-project">المشروع</h2><ul>
+      <li><a href="https://github.com/aliqasimnasser1-afk/adawat">الكود على GitHub</a></li>
+      <li><a href="https://github.com/aliqasimnasser1-afk/adawat/issues/new">اقترح أداة أو بلّغ عن خطأ</a></li>
+      <li><a href="https://github.com/aliqasimnasser1-afk/adawat/blob/main/LICENSE">رخصة MIT المفتوحة</a></li>
+    </ul></nav>
+  </div>
 </footer>
 <script type="module" src="../../js/page.js"></script>
 </body>
