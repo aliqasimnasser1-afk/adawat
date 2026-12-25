@@ -52,4 +52,5 @@ export const TOOLS = [
   { slug: 'extract-data', cat: 'text', mark: '@', name: 'استخراج الروابط والأرقام', desc: 'سحب الإيميلات والروابط والأرقام من أي نص.', keys: 'بريد جوال هاشتاق منشن extract email' },
   { slug: 'split-text', cat: 'text', mark: '1/3', name: 'تقسيم النص الطويل', desc: 'تقسيم النص إلى أجزاء مرقمة بحد أقصى للحروف.', keys: 'ثريد تغريدة رسائل thread' },
   { slug: 'sms-counter', cat: 'text', mark: 'SMS', name: 'حاسبة رسائل SMS', desc: 'عدد الرسائل التي يحتاجها النص وكم بقي من الحروف.', keys: 'رسالة جوال تكلفة sms' },
+  { slug: 'hidden-chars', cat: 'text', mark: '؟', name: 'كشف الحروف المخفية', desc: 'إظهار الرموز غير المرئية التي تسبب مشاكل في النص.', keys: 'مسافة صفرية يونيكود unicode zero width' },
 ];
