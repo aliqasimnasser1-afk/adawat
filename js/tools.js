@@ -15,4 +15,5 @@ export const TOOLS = [
   { slug: 'sort-lines', cat: 'text', mark: 'أ ي', name: 'ترتيب الأسطر', desc: 'ترتيب القوائم أبجديًا وحذف الأسطر المكررة.', keys: 'فرز تكرار قائمة sort duplicate' },
   { slug: 'text-diff', cat: 'text', mark: 'أ ≠ ب', name: 'مقارنة نصين', desc: 'إظهار الكلمات المضافة والمحذوفة بين نسختين.', keys: 'فرق اختلاف diff compare' },
   { slug: 'number-to-words', cat: 'text', mark: 'مئة', name: 'تفقيط الأرقام', desc: 'كتابة المبالغ بالحروف للشيكات والفواتير.', keys: 'كتابة رقم حروف شيك ريال tafqit' },
+  { slug: 'vat', cat: 'calc', mark: '15%', name: 'ضريبة القيمة المضافة', desc: 'إضافة الضريبة إلى السعر أو استخراجها منه.', keys: 'فاتورة vat tax زكاة' },
 ];
