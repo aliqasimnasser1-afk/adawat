@@ -40,4 +40,5 @@ export const TOOLS = [
   { slug: 'json', cat: 'misc', mark: '{ }', name: 'تنسيق JSON', desc: 'ترتيب JSON أو ضغطه مع تحديد مكان الخطأ.', keys: 'format validate minify' },
   { slug: 'base64', cat: 'misc', mark: '64', name: 'ترميز Base64', desc: 'تحويل النص إلى Base64 وإرجاعه، مع دعم العربية.', keys: 'encode decode ترميز' },
   { slug: 'hash', cat: 'misc', mark: 'SHA', name: 'بصمة الملفات', desc: 'حساب SHA-256 لنص أو ملف للتأكد من سلامته.', keys: 'checksum hash تحقق' },
+  { slug: 'case-converter', cat: 'text', mark: 'Aa', name: 'حالة الحروف الإنجليزية', desc: 'تحويل النص إلى كبير أو صغير أو صيغ البرمجة.', keys: 'كابيتال سمول upper lower title camel snake' },
 ];
