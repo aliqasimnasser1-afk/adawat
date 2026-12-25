@@ -1,5 +1,6 @@
 import { h, fields, message, download } from '../../js/ui.js';
 import { matrix, toSvg, wifiText } from './logic.js';
+import { t } from '../../js/i18n.js';
 
 const wifi = (v) => v.kind === 'wifi';
 const QUIET = 4;
@@ -22,24 +23,24 @@ export default function mount(root) {
   const update = (v) => {
     const text = wifi(v) ? (v.ssid ? wifiText(v) : '') : v.text.trim();
     current = null;
-    if (!text) return preview.replaceChildren(message(wifi(v) ? 'اكتب اسم الشبكة ويظهر الرمز هنا.' : 'اكتب الرابط أو النص ويظهر الرمز هنا.'));
+    if (!text) return preview.replaceChildren(message(wifi(v) ? t('اكتب اسم الشبكة ويظهر الرمز هنا.') : t('اكتب الرابط أو النص ويظهر الرمز هنا.')));
     const m = matrix(text);
-    if (!m) return preview.replaceChildren(message('النص أطول من سعة الرمز. اختصره أو استخدم رابطًا.', 'error'));
+    if (!m) return preview.replaceChildren(message(t('النص أطول من سعة الرمز. اختصره أو استخدم رابطًا.'), 'error'));
     current = { m, color: v.color };
-    const img = h('div', { class: 'qr', role: 'img', 'aria-label': 'رمز QR' });
+    const img = h('div', { class: 'qr', role: 'img', 'aria-label': t('رمز QR') });
     img.innerHTML = toSvg(m, v.color, QUIET);
     preview.replaceChildren(img, h('div', { class: 'actions' },
-      h('button', { type: 'button', class: 'btn', onclick: png }, 'تنزيل PNG'),
-      h('button', { type: 'button', class: 'btn ghost', onclick: () => download(toSvg(m, v.color, QUIET), 'qr.svg', 'image/svg+xml') }, 'تنزيل SVG')));
+      h('button', { type: 'button', class: 'btn', icon: 'download', onclick: png }, t('تنزيل PNG')),
+      h('button', { type: 'button', class: 'btn ghost', icon: 'download', onclick: () => download(toSvg(m, v.color, QUIET), 'qr.svg', 'image/svg+xml') }, t('تنزيل SVG'))));
   };
   const form = fields([
-    { id: 'kind', type: 'choice', label: 'المحتوى', options: [['text', 'رابط أو نص'], ['wifi', 'شبكة واي فاي']] },
-    { id: 'text', type: 'text', label: 'الرابط أو النص', placeholder: 'https://', wide: true, when: (v) => !wifi(v) },
-    { id: 'ssid', type: 'text', label: 'اسم الشبكة', when: wifi },
-    { id: 'security', type: 'select', label: 'الحماية', options: [['WPA', 'WPA أو WPA2 أو WPA3'], ['WEP', 'WEP'], ['nopass', 'بدون كلمة مرور']], when: wifi },
-    { id: 'pass', type: 'text', label: 'كلمة المرور', ltr: true, when: (v) => wifi(v) && v.security !== 'nopass' },
-    { id: 'hidden', type: 'check', label: 'الشبكة مخفية', when: wifi },
-    { id: 'color', type: 'select', label: 'لون الرمز', options: [['#000000', 'أسود'], ['#1d3fbb', 'أزرق'], ['#0b5d3b', 'أخضر'], ['#8f1d14', 'أحمر']] },
+    { id: 'kind', type: 'choice', label: t('المحتوى'), options: [['text', t('رابط أو نص')], ['wifi', t('شبكة واي فاي')]] },
+    { id: 'text', type: 'text', label: t('الرابط أو النص'), placeholder: 'https://', wide: true, when: (v) => !wifi(v) },
+    { id: 'ssid', type: 'text', label: t('اسم الشبكة'), when: wifi },
+    { id: 'security', type: 'select', label: t('الحماية'), options: [['WPA', t('WPA أو WPA2 أو WPA3')], ['WEP', 'WEP'], ['nopass', t('بدون كلمة مرور')]], when: wifi },
+    { id: 'pass', type: 'text', label: t('كلمة المرور'), ltr: true, when: (v) => wifi(v) && v.security !== 'nopass' },
+    { id: 'hidden', type: 'check', label: t('الشبكة مخفية'), when: wifi },
+    { id: 'color', type: 'select', label: t('لون الرمز'), options: [['#000000', t('أسود')], ['#1d3fbb', t('أزرق')], ['#0b5d3b', t('أخضر')], ['#8f1d14', t('أحمر')]] },
   ], update);
   root.append(h('style', {}, '.qr { max-width: 280px; margin: 0 auto 16px; } .qr svg { display: block; width: 100%; }'), h('div', { class: 'split' }, form.root, preview));
   update(form.read());

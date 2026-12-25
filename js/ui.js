@@ -1,11 +1,23 @@
-import { toNumber, fileSize } from './format.js';
+import { toNumber, fileSize, fmt } from './format.js';
+import { t } from './i18n.js';
 
-/** ينشئ عنصر HTML: h('button', { class: 'btn', onclick }, 'نص') */
+const SPRITE = new URL('../assets/icons.svg', import.meta.url).href;
+/** أيقونة من assets/icons.svg */
+export function icon(name) {
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  s.setAttribute('class', `ic ic-${name}`);
+  s.setAttribute('aria-hidden', 'true');
+  s.innerHTML = `<use href="${SPRITE}#${name}"/>`;
+  return s;
+}
+
+/** ينشئ عنصر HTML: h('button', { class: 'btn', icon: 'download', onclick }, 'نص') */
 export function h(tag, props = {}, ...kids) {
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(props)) {
     if (v == null || v === false) continue;
-    if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    if (k === 'icon') el.append(icon(v));
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
     else if (k === 'class') el.className = v;
     else if (k in el && typeof v !== 'string') el[k] = v;
     else el.setAttribute(k, v);
@@ -13,18 +25,6 @@ export function h(tag, props = {}, ...kids) {
   el.append(...kids.flat().filter((x) => x != null && x !== false));
   return el;
 }
-
-export async function copyText(text, button) {
-  const label = button.textContent;
-  try {
-    await navigator.clipboard.writeText(text);
-    button.textContent = 'تم النسخ';
-  } catch {
-    button.textContent = 'تعذّر النسخ، حدد النص وانسخه';
-  }
-  setTimeout(() => { button.textContent = label; }, 1600);
-}
-export const copyButton = (getText, label = 'نسخ') => h('button', { type: 'button', class: 'btn ghost', onclick: (e) => copyText(getText(), e.currentTarget) }, label);
 
 export function download(data, name, type) {
   const url = URL.createObjectURL(data instanceof Blob ? data : new Blob([data], { type }));
@@ -92,21 +92,24 @@ export function fields(specs, onChange) {
 
 export const message = (text, kind = 'idle') => h('p', { class: `message ${kind}` }, text);
 
-/** صفوف النتائج: [التسمية, القيمة, { main }] */
+/** يغيّر نص الزر وأيقونته */
+export const relabel = (btn, name, text) => btn.replaceChildren(icon(name), text);
+
+const LONG = 26;
+/** النتائج: [التسمية, القيمة, { main }]. الرئيسية في لوحة بارزة والباقي مربعات */
 export function resultRows(rows) {
-  return h('dl', { class: 'rows' }, rows.map(([label, value, o = {}]) => h('div', { class: o.main ? 'main' : null },
-    h('dt', {}, label), h('dd', {}, h('bdi', {}, String(value))),
-    o.main ? copyButton(() => String(value)) : null)));
+  return h('dl', { class: 'rows' }, rows.map(([label, value, o = {}]) => h('div', { class: `${o.main ? 'main' : ''}${String(value).length > LONG ? ' long' : ''}`.trim() || null },
+    h('dt', {}, label), h('dd', {}, h('bdi', {}, String(value))))));
 }
 
 /** حاسبة: خانات ثم نتيجة تتحدث مباشرة. compute ترجع { rows } أو { error } أو { idle } */
-export function calculator(root, { specs, compute, idle = 'اكتب القيم وتظهر النتيجة هنا.', note }) {
+export function calculator(root, { specs, compute, idle = t('اكتب القيم وتظهر النتيجة هنا.'), note }) {
   const out = h('div', { class: 'result', 'aria-live': 'polite' });
   const update = (v) => {
     const active = specs.filter((f) => !f.when || f.when(v));
     const bad = active.find((f) => f.type === 'number' && Number.isNaN(v[f.id]));
     const missing = active.some((f) => !f.optional && ['number', 'date', 'time', 'datetime-local'].includes(f.type) && (v[f.id] == null || v[f.id] === ''));
-    if (bad) return out.replaceChildren(message(`اكتب رقمًا صحيحًا في خانة «${bad.label}».`, 'error'));
+    if (bad) return out.replaceChildren(message(t`اكتب رقمًا صحيحًا في خانة «${bad.label}».`, 'error'));
     if (missing) return out.replaceChildren(message(idle));
     const r = compute(v);
     out.replaceChildren(r.error ? message(r.error, 'error') : r.idle ? message(r.idle) : resultRows(r.rows));
@@ -117,11 +120,23 @@ export function calculator(root, { specs, compute, idle = 'اكتب القيم �
   return form;
 }
 
+const letters = (s) => t`${fmt([...s].length)} حرف`;
+/** خانة نص بشريط علوي فيه الاسم وعدد الحروف والأزرار. الضغط على النص الناتج يحدده كاملًا */
+function pane(area, label, ...buttons) {
+  const count = h('span', { class: 'count' });
+  if (area.readOnly) area.addEventListener('click', () => { if (area.selectionStart === area.selectionEnd) area.select(); });
+  return { root: h('div', { class: `pane${area.readOnly ? ' out' : ''}` }, h('div', { class: 'pane-head' }, h('label', { for: area.id }, label), count, buttons), area), count: () => { count.textContent = area.value ? letters(area.value) : ''; } };
+}
+const mini = (name, label, onclick) => h('button', { type: 'button', class: 'mini', icon: name, onclick }, h('span', {}, label));
+const saveText = (dst, fileName) => mini('download', t('تنزيل'), () => dst.value && download(dst.value, fileName, 'text/plain;charset=utf-8'));
+
 /** أداة نصية: نص داخل، خيارات، ونص خارج. run ترجع نصًا أو { text, info } أو { error } */
-export function textTool(root, { specs = [], run, input = 'النص', output = 'النتيجة', placeholder = 'الصق النص هنا', ltr = false, fileName = 'adawat.txt' }) {
+export function textTool(root, { specs = [], run, input = t('النص'), output = t('النتيجة'), placeholder = t('الصق النص هنا'), ltr = false, fileName = 'adawat.txt' }) {
   const src = h('textarea', { id: 'src', rows: '10', placeholder, dir: ltr ? 'ltr' : 'auto', oninput: () => update(), spellcheck: 'false' });
   const dst = h('textarea', { id: 'dst', rows: '10', readonly: '', dir: ltr ? 'ltr' : 'auto' });
   const info = h('p', { class: 'message idle', 'aria-live': 'polite' });
+  const from = pane(src, input, mini('x', t('مسح'), () => { src.value = ''; update(); src.focus(); }));
+  const to = pane(dst, output, saveText(dst, fileName));
   let form;
   const update = () => {
     const r = src.value ? run(src.value, form.read()) : '';
@@ -129,37 +144,33 @@ export function textTool(root, { specs = [], run, input = 'النص', output = '
     dst.value = o.text || '';
     info.textContent = o.error || o.info || '';
     info.className = `message ${o.error ? 'error' : 'idle'}`;
+    from.count();
+    to.count();
   };
   form = fields(specs, update);
   root.append(
     specs.length ? form.root : '',
-    h('div', { class: 'split' },
-      h('div', { class: 'field' }, h('label', { for: 'src' }, input), src),
-      h('div', { class: 'field' }, h('label', { for: 'dst' }, output), dst)),
-    info,
-    h('div', { class: 'actions' },
-      copyButton(() => dst.value, 'نسخ النتيجة'),
-      h('button', { type: 'button', class: 'btn ghost', onclick: () => dst.value && download(dst.value, fileName, 'text/plain;charset=utf-8') }, 'تنزيل كملف'),
-      h('button', { type: 'button', class: 'btn ghost', onclick: () => { src.value = ''; update(); src.focus(); } }, 'مسح')));
+    h('div', { class: 'split panes' }, from.root, to.root),
+    info);
   update();
   return { src, dst, update };
 }
 
-/** مولّد: خيارات ثم نص جاهز للنسخ. run ترجع نصًا أو { error } */
-export function generator(root, { specs, run, output = 'النتيجة', again = 'إنشاء جديد', ltr = false, rows = 10, fileName = 'adawat.txt', note }) {
+/** مولّد: خيارات ثم النص الناتج. run ترجع نصًا أو { error } */
+export function generator(root, { specs, run, output = t('النتيجة'), again = t('إنشاء جديد'), ltr = false, rows = 10, fileName = 'adawat.txt', note }) {
   const dst = h('textarea', { id: 'dst', rows: String(rows), readonly: '', dir: ltr ? 'ltr' : 'auto' });
   const info = h('p', { class: 'message error', 'aria-live': 'polite' });
+  const to = pane(dst, output, saveText(dst, fileName));
   const update = (v) => {
     const r = run(v);
     dst.value = r.error ? '' : r;
     info.textContent = r.error || '';
+    to.count();
   };
   const form = fields(specs, update);
-  root.append(form.root, info, h('div', { class: 'field' }, h('label', { for: 'dst' }, output), dst),
-    h('div', { class: 'actions' },
-      again ? h('button', { type: 'button', class: 'btn', onclick: () => update(form.read()) }, again) : '',
-      copyButton(() => dst.value, 'نسخ النتيجة'),
-      h('button', { type: 'button', class: 'btn ghost', onclick: () => dst.value && download(dst.value, fileName, 'text/plain;charset=utf-8') }, 'تنزيل كملف')),
+  root.append(form.root, info,
+    again ? h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn', icon: 'refresh-cw', onclick: () => update(form.read()) }, again)) : '',
+    to.root,
     note ? h('p', { class: 'note' }, note) : '');
   update(form.read());
 }
@@ -172,7 +183,7 @@ export const table = (head, rows) => h('div', { class: 'scroll' }, h('table', { 
 /** منطقة اختيار الملفات بالضغط أو السحب */
 export function dropzone({ accept, multiple = false, label, onFiles }) {
   const input = h('input', { type: 'file', accept, multiple, class: 'sr', onchange: () => { if (input.files.length) onFiles([...input.files]); input.value = ''; } });
-  const zone = h('label', { class: 'drop' }, input, h('strong', {}, label), h('span', {}, 'اضغط للاختيار أو اسحب الملفات هنا. تبقى على جهازك ولا تُرفع.'));
+  const zone = h('label', { class: 'drop' }, input, h('span', { class: 'drop-icon', icon: accept.startsWith('image') ? 'image-up' : 'file-up' }), h('strong', {}, label), h('span', {}, t('اضغط للاختيار أو اسحب الملفات هنا. تبقى على جهازك ولا تُرفع.')));
   const over = (on) => (e) => { e.preventDefault(); zone.classList.toggle('over', on); };
   zone.addEventListener('dragover', over(true));
   zone.addEventListener('dragleave', over(false));
@@ -193,43 +204,42 @@ export function fileList(onChange) {
       it.thumb ? h('img', { src: it.thumb, alt: '' }) : null,
       h('div', { class: 'file-name' }, h('bdi', {}, it.file.name), h('small', {}, it.info || fileSize(it.file.size))),
       h('div', { class: 'file-btns' },
-        items.length > 1 ? [move(i, -1, 'رفع', 'M6 15l6-6 6 6'), move(i, 1, 'إنزال', 'M6 9l6 6 6-6')] : null,
-        iconBtn(`حذف ${it.file.name}`, 'M6 6l12 12M18 6L6 18', () => { items.splice(i, 1); change(); })))));
+        items.length > 1 ? [move(i, -1, t('رفع'), 'chevron-up'), move(i, 1, t('إنزال'), 'chevron-down')] : null,
+        iconBtn(t`حذف ${it.file.name}`, 'trash-2', () => { items.splice(i, 1); change(); })))));
   };
   const change = () => { draw(); onChange(items); };
-  const move = (i, d, label, path) => iconBtn(`${label} ${items[i].file.name}`, path, () => {
+  const move = (i, d, label, name) => iconBtn(`${label} ${items[i].file.name}`, name, () => {
     [items[i], items[i + d]] = [items[i + d], items[i]];
     change();
   }, i + d < 0 || i + d >= items.length);
   return { root, add: (list) => { items.push(...list); change(); }, clear: () => { items = []; change(); }, get items() { return items; }, draw };
 }
-const iconBtn = (label, path, onclick, disabled = false) => {
-  const b = h('button', { type: 'button', class: 'icon', 'aria-label': label, title: label, onclick, disabled });
-  b.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="${path}"/></svg>`;
-  return b;
-};
+const iconBtn = (label, name, onclick, disabled = false) => h('button', { type: 'button', class: 'icon', icon: name, 'aria-label': label, title: label, onclick, disabled });
 
 /** زر ينفذ عملية طويلة ويعرض حالتها وأخطاءها */
-export function actionButton(label, busy, run) {
+export function actionButton(label, busy, run, name = 'download') {
+  const text = h('span', {}, label);
   const status = h('p', { class: 'message idle', role: 'status' });
   const btn = h('button', {
-    type: 'button', class: 'btn', onclick: async () => {
+    type: 'button', class: 'btn', icon: name, onclick: async () => {
       btn.disabled = true;
-      btn.textContent = busy;
+      btn.classList.add('busy');
+      text.textContent = busy;
       status.textContent = '';
       status.className = 'message idle';
       try {
         status.textContent = (await run()) || '';
       } catch (e) {
-        status.textContent = e.userMessage || 'تعذّر إكمال العملية. جرّب ملفًا آخر.';
+        status.textContent = e.userMessage || t('تعذّر إكمال العملية. جرّب ملفًا آخر.');
         status.className = 'message error';
         if (!e.userMessage) console.error(e);
       } finally {
         btn.disabled = false;
-        btn.textContent = label;
+        btn.classList.remove('busy');
+        text.textContent = label;
       }
     },
-  }, label);
+  }, text);
   return { btn, status };
 }
 export const userError = (text) => Object.assign(new Error(text), { userMessage: text });

@@ -1,3 +1,4 @@
+import { t } from '../../js/i18n.js';
 /** مكان الخطأ يختلف وصفه بين المتصفحات، فنستخرج السطر والعمود من أي صيغة معروفة */
 export function errorPlace(err, text) {
   let m = /line (\d+) column (\d+)/i.exec(err.message);
@@ -16,6 +17,6 @@ export function formatJson(text, mode) {
     return { text: JSON.stringify(data, null, mode === 'min' ? undefined : mode === 'tab' ? '\t' : Number(mode)) };
   } catch (e) {
     const p = errorPlace(e, text);
-    return { error: p ? `JSON غير صحيح عند السطر ${p.line}، العمود ${p.col}. راجع الفواصل والأقواس وعلامات التنصيص قبله.` : 'JSON غير صحيح. راجع الفواصل والأقواس وعلامات التنصيص.' };
+    return { error: p ? t`JSON غير صحيح عند السطر ${p.line}، العمود ${p.col}. راجع الفواصل والأقواس وعلامات التنصيص قبله.` : t('JSON غير صحيح. راجع الفواصل والأقواس وعلامات التنصيص.') };
   }
 }

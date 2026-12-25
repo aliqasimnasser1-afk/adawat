@@ -1,4 +1,5 @@
-export const baseName = (name) => name.replace(/\.[^.]+$/, '') || 'ملف';
+import { t } from './i18n.js';
+export const baseName = (name) => name.replace(/\.[^.]+$/, '') || t('ملف');
 export const rename = (name, suffix, ext) => `${baseName(name)}${suffix ? `-${suffix}` : ''}.${ext}`;
 
 /** يمنع تكرار الاسم داخل نفس الدفعة */

@@ -1,7 +1,8 @@
+import { t } from '../../js/i18n.js';
 export const CITIES = [
-  ['Asia/Riyadh', 'الرياض ومكة والمدينة'], ['Asia/Dubai', 'دبي وأبوظبي ومسقط'], ['Asia/Kuwait', 'الكويت'], ['Asia/Qatar', 'الدوحة والمنامة'], ['Africa/Cairo', 'القاهرة'], ['Asia/Amman', 'عمّان'], ['Asia/Beirut', 'بيروت'], ['Asia/Baghdad', 'بغداد'],
-  ['Africa/Casablanca', 'الدار البيضاء'], ['Africa/Algiers', 'الجزائر'], ['Europe/Istanbul', 'إسطنبول'], ['Europe/London', 'لندن'], ['Europe/Paris', 'باريس وبرلين ومدريد'], ['Europe/Moscow', 'موسكو'], ['Asia/Karachi', 'كراتشي'], ['Asia/Kolkata', 'دلهي ومومباي'],
-  ['Asia/Dhaka', 'دكا'], ['Asia/Jakarta', 'جاكرتا'], ['Asia/Kuala_Lumpur', 'كوالالمبور'], ['Asia/Shanghai', 'بكين وشنغهاي'], ['Asia/Tokyo', 'طوكيو'], ['Australia/Sydney', 'سيدني'], ['America/New_York', 'نيويورك وواشنطن'], ['America/Chicago', 'شيكاغو'], ['America/Los_Angeles', 'لوس أنجلوس'], ['America/Sao_Paulo', 'ساو باولو'],
+  ['Asia/Riyadh', t('الرياض ومكة والمدينة')], ['Asia/Dubai', t('دبي وأبوظبي ومسقط')], ['Asia/Kuwait', t('الكويت')], ['Asia/Qatar', t('الدوحة والمنامة')], ['Africa/Cairo', t('القاهرة')], ['Asia/Amman', t('عمّان')], ['Asia/Beirut', t('بيروت')], ['Asia/Baghdad', t('بغداد')],
+  ['Africa/Casablanca', t('الدار البيضاء')], ['Africa/Algiers', t('الجزائر')], ['Europe/Istanbul', t('إسطنبول')], ['Europe/London', t('لندن')], ['Europe/Paris', t('باريس وبرلين ومدريد')], ['Europe/Moscow', t('موسكو')], ['Asia/Karachi', t('كراتشي')], ['Asia/Kolkata', t('دلهي ومومباي')],
+  ['Asia/Dhaka', t('دكا')], ['Asia/Jakarta', t('جاكرتا')], ['Asia/Kuala_Lumpur', t('كوالالمبور')], ['Asia/Shanghai', t('بكين وشنغهاي')], ['Asia/Tokyo', t('طوكيو')], ['Australia/Sydney', t('سيدني')], ['America/New_York', t('نيويورك وواشنطن')], ['America/Chicago', t('شيكاغو')], ['America/Los_Angeles', t('لوس أنجلوس')], ['America/Sao_Paulo', t('ساو باولو')],
 ];
 const parts = (date, zone) => Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: zone, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' }).formatToParts(date).map((p) => [p.type, Number(p.value)]));
 const asUtc = (p) => Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute);
@@ -21,5 +22,5 @@ export function cityTime(date, zone) {
   const h12 = p.hour % 12 || 12;
   const o = offset(date, zone);
   const a = Math.abs(o);
-  return { time: `${h12}:${String(p.minute).padStart(2, '0')} ${p.hour < 12 ? 'ص' : 'م'}`, day: Date.UTC(p.year, p.month - 1, p.day) / 86400000, gmt: `GMT${o < 0 ? '-' : '+'}${Math.floor(a / 60)}${a % 60 ? `:${String(a % 60).padStart(2, '0')}` : ''}` };
+  return { time: `${h12}:${String(p.minute).padStart(2, '0')} ${p.hour < 12 ? t('ص') : t('م')}`, day: Date.UTC(p.year, p.month - 1, p.day) / 86400000, gmt: `GMT${o < 0 ? '-' : '+'}${Math.floor(a / 60)}${a % 60 ? `:${String(a % 60).padStart(2, '0')}` : ''}` };
 }

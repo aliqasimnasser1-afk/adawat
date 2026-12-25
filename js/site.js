@@ -1,9 +1,10 @@
 // مشترك بين كل الصفحات: زر المظهر، وإظهار القسم الحالي في شريط الأقسام
+import { t } from './i18n.js';
 const root = document.documentElement;
 const btn = document.getElementById('theme');
 const system = matchMedia('(prefers-color-scheme: dark)');
 const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : system.matches);
-const show = () => btn.setAttribute('aria-label', isDark() ? 'المظهر الفاتح' : 'المظهر الداكن');
+const show = () => btn.setAttribute('aria-label', isDark() ? t('المظهر الفاتح') : t('المظهر الداكن'));
 
 btn.hidden = false;
 btn.addEventListener('click', () => {

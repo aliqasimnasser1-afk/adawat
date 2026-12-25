@@ -1,16 +1,17 @@
 import { liveImage } from '../../js/live-image.js';
 import { newCanvas } from '../../js/canvas.js';
 import { places } from './logic.js';
+import { t } from '../../js/i18n.js';
 
 const FONT = '"Readex Pro", Tahoma, sans-serif';
 export default (root) => liveImage(root, {
-  suffix: 'بعلامة',
+  suffix: t('بعلامة'),
   specs: [
-    { id: 'text', type: 'text', label: 'النص', value: 'اسمك هنا' },
-    { id: 'position', type: 'select', label: 'المكان', options: [['bottom-right', 'أسفل اليمين'], ['bottom-left', 'أسفل اليسار'], ['bottom-center', 'أسفل الوسط'], ['top-right', 'أعلى اليمين'], ['top-left', 'أعلى اليسار'], ['middle-center', 'في الوسط'], ['tile', 'مكرر على كل الصورة']] },
-    { id: 'color', type: 'color', label: 'اللون', value: '#ffffff' },
-    { id: 'size', type: 'range', label: 'حجم الخط:', value: 5, min: 2, max: 20, suffix: '%' },
-    { id: 'opacity', type: 'range', label: 'الوضوح:', value: 70, min: 10, max: 100, step: 5, suffix: '%' }],
+    { id: 'text', type: 'text', label: t('النص'), value: t('اسمك هنا') },
+    { id: 'position', type: 'select', label: t('المكان'), options: [['bottom-right', t('أسفل اليمين')], ['bottom-left', t('أسفل اليسار')], ['bottom-center', t('أسفل الوسط')], ['top-right', t('أعلى اليمين')], ['top-left', t('أعلى اليسار')], ['middle-center', t('في الوسط')], ['tile', t('مكرر على كل الصورة')]] },
+    { id: 'color', type: 'color', label: t('اللون'), value: '#ffffff' },
+    { id: 'size', type: 'range', label: t('حجم الخط:'), value: 5, min: 2, max: 20, suffix: '%' },
+    { id: 'opacity', type: 'range', label: t('الوضوح:'), value: 70, min: 10, max: 100, step: 5, suffix: '%' }],
   draw: (src, o) => {
     const c = newCanvas(src.width, src.height);
     const ctx = c.getContext('2d');

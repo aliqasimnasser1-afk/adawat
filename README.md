@@ -1,14 +1,16 @@
 <div dir="rtl" align="center">
 
-<a href="https://aliqasimnasser1-afk.github.io/adawat/"><img src="assets/icon.svg" width="128" alt="شعار أدوات: حرف الألف على شكل مفتاح ربط"></a>
+<a href="https://adawat-tools.vercel.app/"><img src="assets/icon.svg" width="128" alt="شعار أدوات: حرف الألف على شكل مفتاح ربط"></a>
 
 # أدوات
 
-**85 أداة عربية مجانية تعمل داخل متصفحك**
+**85 أداة مجانية تعمل داخل متصفحك، بالعربية والإنجليزية**
 
-### [افتح الموقع](https://aliqasimnasser1-afk.github.io/adawat/)
+### [افتح الموقع](https://adawat-tools.vercel.app/)
 
-<a href="https://aliqasimnasser1-afk.github.io/adawat/">
+[English version](README.en.md)
+
+<a href="https://adawat-tools.vercel.app/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/screenshot-dark.png">
     <img src="docs/screenshot-light.png" width="880" alt="الصفحة الرئيسية لموقع أدوات وفيها البحث والأقسام وبطاقات الأدوات">
@@ -31,13 +33,14 @@
 - **مجاني بالكامل:** بدون تسجيل ولا إعلانات ولا تتبع
 - **عربي من الأساس:** واجهة من اليمين لليسار، وتقبل الأرقام ١٢٣ و123
 - **يناسب منطقتنا:** تقويم أم القرى، والزكاة، وضريبة القيمة المضافة، ونهاية الخدمة، واتجاه القبلة
+- **بلغتين:** الموقع كامل بالعربية والإنجليزية، وتبدّل بينهما بزر
 - **بحث سريع:** اكتب ما تحتاجه وتظهر الأداة فورًا
 - **لكل الأجهزة:** الجوال والتابلت والكمبيوتر، ويمكن تثبيته كتطبيق
 - **فاتح وداكن:** يتبع إعداد جهازك، ويمكنك تبديله بزر
 
 <div align="center">
 
-<img src="docs/mobile.png" width="820" alt="الموقع على الجوال: الصفحة الرئيسية والتقويم الهجري واتجاه القبلة">
+<img src="docs/mobile.png" width="820" alt="الموقع على الجوال: الصفحة الرئيسية وحاسبة العمر بالإنجليزية والتقويم الهجري">
 
 </div>
 
@@ -45,18 +48,18 @@
 
 | القسم | من أدواته |
 |---|---|
-| [النصوص](https://aliqasimnasser1-afk.github.io/adawat/#text) | عداد الكلمات، إزالة التشكيل، تفقيط الأرقام، مقارنة نصين، تصحيح لغة الكيبورد |
-| [المال والعمل](https://aliqasimnasser1-afk.github.io/adawat/#money) | ضريبة القيمة المضافة، زكاة المال، نهاية الخدمة، صافي الراتب، حاسبة الأقساط |
-| [التواريخ والوقت](https://aliqasimnasser1-afk.github.io/adawat/#date) | تحويل هجري وميلادي، حساب العمر، التقويم الهجري، العد التنازلي، مؤقت |
-| [الحاسبات](https://aliqasimnasser1-afk.github.io/adawat/#calc) | آلة حاسبة علمية، المعدل الجامعي، النسبة المئوية، تحويل الوحدات، اتجاه القبلة |
-| [الصور](https://aliqasimnasser1-afk.github.io/adawat/#image) | ضغط الصور، تغيير المقاس، القص، العلامة المائية، تفريغ التوقيع |
-| [ملفات PDF](https://aliqasimnasser1-afk.github.io/adawat/#pdf) | دمج PDF، الصور إلى PDF، استخراج صفحات، تدوير |
-| [أدوات تقنية](https://aliqasimnasser1-afk.github.io/adawat/#misc) | رمز QR، كلمة مرور قوية، تنسيق JSON، بصمة الملفات |
+| [النصوص](https://adawat-tools.vercel.app/#text) | عداد الكلمات، إزالة التشكيل، تفقيط الأرقام، مقارنة نصين، تصحيح لغة الكيبورد |
+| [المال والعمل](https://adawat-tools.vercel.app/#money) | ضريبة القيمة المضافة، زكاة المال، نهاية الخدمة، صافي الراتب، حاسبة الأقساط |
+| [التواريخ والوقت](https://adawat-tools.vercel.app/#date) | تحويل هجري وميلادي، حساب العمر، التقويم الهجري، العد التنازلي، مؤقت |
+| [الحاسبات](https://adawat-tools.vercel.app/#calc) | آلة حاسبة علمية، المعدل الجامعي، النسبة المئوية، تحويل الوحدات، اتجاه القبلة |
+| [الصور](https://adawat-tools.vercel.app/#image) | ضغط الصور، تغيير المقاس، القص، العلامة المائية، تفريغ التوقيع |
+| [ملفات PDF](https://adawat-tools.vercel.app/#pdf) | دمج PDF، الصور إلى PDF، استخراج صفحات، تدوير |
+| [أدوات تقنية](https://adawat-tools.vercel.app/#misc) | رمز QR، كلمة مرور قوية، تنسيق JSON، بصمة الملفات |
 
 عندك فكرة أداة أو لقيت خطأ؟ [اكتبها هنا](https://github.com/aliqasimnasser1-afk/adawat/issues/new).
 
 ## الرخصة
 
-الكود متاح برخصة [MIT](LICENSE). المكتبات والخطوط في `vendor/` و`fonts/` لها رخصها الخاصة.
+الكود متاح برخصة [MIT](LICENSE). المكتبات والخطوط والأيقونات في `vendor/` و`fonts/` و`assets/` لها رخصها الخاصة.
 
 </div>

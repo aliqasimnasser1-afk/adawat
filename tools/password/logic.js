@@ -1,3 +1,4 @@
+import { t } from '../../js/i18n.js';
 export const SETS = { upper: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', lower: 'abcdefghijklmnopqrstuvwxyz', digits: '0123456789', symbols: '!@#$%^&*()-_=+[]{};:,.?/' };
 const AMBIGUOUS = /[O0Il1|]/g;
 
@@ -30,5 +31,5 @@ export function generate(length, o) {
 
 export function strength(length, o) {
   const bits = length * Math.log2(pools(o).join('').length || 1);
-  return { bits: Math.floor(bits), label: bits < 50 ? 'ضعيفة' : bits < 75 ? 'متوسطة' : bits < 100 ? 'قوية' : 'قوية جدًا' };
+  return { bits: Math.floor(bits), label: bits < 50 ? t('ضعيفة') : bits < 75 ? t('متوسطة') : bits < 100 ? t('قوية') : t('قوية جدًا') };
 }
