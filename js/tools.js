@@ -66,4 +66,5 @@ export const TOOLS = [
   { slug: 'profit-margin', cat: 'money', mark: 'ربح', name: 'هامش الربح', desc: 'سعر البيع والربح من التكلفة والهامش.', keys: 'تجارة تسعير margin markup' },
   { slug: 'savings', cat: 'money', mark: 'نمو', name: 'حاسبة الادخار', desc: 'نمو المدخرات الشهرية مع العائد السنوي.', keys: 'استثمار فائدة مركبة توفير compound' },
   { slug: 'price-compare', cat: 'money', mark: '1 كجم', name: 'مقارنة الأسعار', desc: 'أي عبوة أوفر؟ قارن سعر الكيلو أو اللتر أو الحبة.', keys: 'ارخص اوفر سوبرماركت unit price' },
+  { slug: 'savings-goal', cat: 'money', mark: 'هدف', name: 'هدف الادخار', desc: 'كم تدّخر كل شهر لتصل إلى مبلغ معين.', keys: 'توفير جمع مبلغ goal' },
 ];
