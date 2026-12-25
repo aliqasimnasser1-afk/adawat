@@ -89,4 +89,5 @@ export const TOOLS = [
   { slug: 'weighted-grade', cat: 'calc', mark: '80%', name: 'حساب النسبة الموزونة', desc: 'نسبتك من درجات لها أوزان مختلفة.', keys: 'موزونة قدرات تحصيلي ثانوي weighted' },
   { slug: 'average', cat: 'calc', mark: 'م', name: 'المتوسط والوسيط', desc: 'المتوسط والوسيط والمنوال والانحراف المعياري.', keys: 'احصاء معدل وسط statistics mean median' },
   { slug: 'rule-of-three', cat: 'calc', mark: 'س = ؟', name: 'قاعدة الثلاثة', desc: 'إيجاد القيمة المجهولة في التناسب.', keys: 'تناسب طردي عكسي نسبة proportion' },
+  { slug: 'fractions', cat: 'calc', mark: '½', name: 'حاسبة الكسور', desc: 'جمع الكسور وطرحها وضربها وقسمتها مع التبسيط.', keys: 'كسر عدد كسري بسط مقام fraction' },
 ];
