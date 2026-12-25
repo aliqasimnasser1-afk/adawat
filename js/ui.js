@@ -37,7 +37,7 @@ export function download(data, name, type) {
 
 /**
  * مجموعة خانات من وصف بسيط.
- * الأنواع: number, date, text, password, select, choice, check, range, color
+ * الأنواع: number, date, time, text, textarea, password, select, choice, check, range, color
  */
 export function fields(specs, onChange) {
   const els = {};
@@ -66,7 +66,10 @@ export function fields(specs, onChange) {
       els[f.id] = h('div', { class: 'choice' }, f.options.map(([v, l], i) => h('label', {}, h('input', { type: 'radio', name: id, value: String(v), checked: f.value == null ? i === 0 : f.value === v, onchange: changed }), h('span', {}, l))));
       return (wraps[f.id] = h('fieldset', { class: 'field wide' }, h('legend', {}, f.label), els[f.id]));
     }
-    if (f.type === 'select') {
+    if (f.type === 'textarea') {
+      els[f.id] = h('textarea', { id, rows: String(f.rows || 7), dir: f.ltr ? 'ltr' : 'auto', placeholder: f.placeholder, spellcheck: 'false', oninput: changed });
+      if (f.value != null) els[f.id].value = f.value;
+    } else if (f.type === 'select') {
       els[f.id] = h('select', { id, onchange: changed }, f.options.map(([v, l]) => h('option', { value: String(v), selected: f.value === v }, l)));
     } else if (f.type === 'range') {
       const out = h('output', { for: id }, `${f.value}${f.suffix || ''}`);
@@ -96,17 +99,17 @@ export function resultRows(rows) {
     o.main ? copyButton(() => String(value)) : null)));
 }
 
-/** حاسبة: خانات ثم نتيجة تتحدث مباشرة. compute ترجع { rows } أو { error } */
+/** حاسبة: خانات ثم نتيجة تتحدث مباشرة. compute ترجع { rows } أو { error } أو { idle } */
 export function calculator(root, { specs, compute, idle = 'اكتب القيم وتظهر النتيجة هنا.', note }) {
   const out = h('div', { class: 'result', 'aria-live': 'polite' });
   const update = (v) => {
     const active = specs.filter((f) => !f.when || f.when(v));
     const bad = active.find((f) => f.type === 'number' && Number.isNaN(v[f.id]));
-    const missing = active.some((f) => !f.optional && (f.type === 'number' || f.type === 'date') && (v[f.id] == null || v[f.id] === ''));
+    const missing = active.some((f) => !f.optional && ['number', 'date', 'time', 'datetime-local'].includes(f.type) && (v[f.id] == null || v[f.id] === ''));
     if (bad) return out.replaceChildren(message(`اكتب رقمًا صحيحًا في خانة «${bad.label}».`, 'error'));
     if (missing) return out.replaceChildren(message(idle));
     const r = compute(v);
-    out.replaceChildren(r.error ? message(r.error, 'error') : resultRows(r.rows));
+    out.replaceChildren(r.error ? message(r.error, 'error') : r.idle ? message(r.idle) : resultRows(r.rows));
   };
   const form = fields(specs, update);
   root.append(h('div', { class: 'split' }, form.root, out), note ? h('p', { class: 'note' }, note) : '');
@@ -141,6 +144,30 @@ export function textTool(root, { specs = [], run, input = 'النص', output = '
   update();
   return { src, dst, update };
 }
+
+/** مولّد: خيارات ثم نص جاهز للنسخ. run ترجع نصًا أو { error } */
+export function generator(root, { specs, run, output = 'النتيجة', again = 'إنشاء جديد', ltr = false, rows = 10, fileName = 'adawat.txt', note }) {
+  const dst = h('textarea', { id: 'dst', rows: String(rows), readonly: '', dir: ltr ? 'ltr' : 'auto' });
+  const info = h('p', { class: 'message error', 'aria-live': 'polite' });
+  const update = (v) => {
+    const r = run(v);
+    dst.value = r.error ? '' : r;
+    info.textContent = r.error || '';
+  };
+  const form = fields(specs, update);
+  root.append(form.root, info, h('div', { class: 'field' }, h('label', { for: 'dst' }, output), dst),
+    h('div', { class: 'actions' },
+      again ? h('button', { type: 'button', class: 'btn', onclick: () => update(form.read()) }, again) : '',
+      copyButton(() => dst.value, 'نسخ النتيجة'),
+      h('button', { type: 'button', class: 'btn ghost', onclick: () => dst.value && download(dst.value, fileName, 'text/plain;charset=utf-8') }, 'تنزيل كملف')),
+    note ? h('p', { class: 'note' }, note) : '');
+  update(form.read());
+}
+
+/** جدول بسيط */
+export const table = (head, rows) => h('div', { class: 'scroll' }, h('table', { class: 'cells' },
+  h('thead', {}, h('tr', {}, head.map((x) => h('th', { scope: 'col' }, x)))),
+  h('tbody', {}, rows.map((r) => h('tr', {}, r.map((x) => h('td', {}, h('bdi', {}, x))))))));
 
 /** منطقة اختيار الملفات بالضغط أو السحب */
 export function dropzone({ accept, multiple = false, label, onFiles }) {
