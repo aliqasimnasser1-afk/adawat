@@ -88,4 +88,5 @@ export const TOOLS = [
   { slug: 'gpa', cat: 'calc', mark: '4.8', name: 'حساب المعدل الجامعي', desc: 'المعدل الفصلي والتراكمي من 5 أو من 4.', keys: 'جامعة ساعات تراكمي فصلي gpa' },
   { slug: 'weighted-grade', cat: 'calc', mark: '80%', name: 'حساب النسبة الموزونة', desc: 'نسبتك من درجات لها أوزان مختلفة.', keys: 'موزونة قدرات تحصيلي ثانوي weighted' },
   { slug: 'average', cat: 'calc', mark: 'م', name: 'المتوسط والوسيط', desc: 'المتوسط والوسيط والمنوال والانحراف المعياري.', keys: 'احصاء معدل وسط statistics mean median' },
+  { slug: 'rule-of-three', cat: 'calc', mark: 'س = ؟', name: 'قاعدة الثلاثة', desc: 'إيجاد القيمة المجهولة في التناسب.', keys: 'تناسب طردي عكسي نسبة proportion' },
 ];
