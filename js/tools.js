@@ -41,4 +41,5 @@ export const TOOLS = [
   { slug: 'base64', cat: 'misc', mark: '64', name: 'ترميز Base64', desc: 'تحويل النص إلى Base64 وإرجاعه، مع دعم العربية.', keys: 'encode decode ترميز' },
   { slug: 'hash', cat: 'misc', mark: 'SHA', name: 'بصمة الملفات', desc: 'حساب SHA-256 لنص أو ملف للتأكد من سلامته.', keys: 'checksum hash تحقق' },
   { slug: 'case-converter', cat: 'text', mark: 'Aa', name: 'حالة الحروف الإنجليزية', desc: 'تحويل النص إلى كبير أو صغير أو صيغ البرمجة.', keys: 'كابيتال سمول upper lower title camel snake' },
+  { slug: 'find-replace', cat: 'text', mark: 'أ ← ب', name: 'بحث واستبدال', desc: 'استبدال كلمة في النص كله مرة واحدة.', keys: 'تبديل تغيير كلمة find replace regex' },
 ];
