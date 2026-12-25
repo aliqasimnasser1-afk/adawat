@@ -26,4 +26,5 @@ export const TOOLS = [
   { slug: 'bmi', cat: 'calc', mark: 'كجم', name: 'مؤشر كتلة الجسم', desc: 'المؤشر ونطاق الوزن المناسب لطولك.', keys: 'وزن طول سمنة bmi' },
   { slug: 'image-compress', cat: 'image', mark: 'KB', name: 'ضغط الصور', desc: 'تصغير حجم عدة صور مع اختيار الجودة.', keys: 'تقليل حجم compress jpg' },
   { slug: 'image-resize', cat: 'image', mark: 'px', name: 'تغيير مقاس الصور', desc: 'تغيير العرض والارتفاع مع الحفاظ على التناسب.', keys: 'ابعاد تصغير تكبير resize' },
+  { slug: 'image-convert', cat: 'image', mark: 'JPG', name: 'تحويل صيغة الصور', desc: 'التحويل بين JPG وPNG وWebP.', keys: 'صيغة convert png webp' },
 ];
