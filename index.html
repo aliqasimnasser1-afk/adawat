@@ -30,6 +30,7 @@
       <label class="sr" for="q">ابحث عن أداة</label>
       <input id="q" type="search" placeholder="ابحث: ضغط صورة، هجري، ضريبة" autocomplete="off">
     </form>
+    <nav aria-label="الأقسام"><ul class="jump"><li><a href="#text">النصوص</a></li><li><a href="#money">المال والعمل</a></li><li><a href="#date">التواريخ والوقت</a></li><li><a href="#calc">الحاسبات</a></li><li><a href="#image">الصور</a></li><li><a href="#pdf">ملفات PDF</a></li><li><a href="#misc">أدوات تقنية</a></li></ul></nav>
   </header>
   <section class="shelf" id="text">
     <h2>النصوص</h2>
@@ -43,18 +44,28 @@
       <li data-search="تفقيط الارقام كتابه المبالغ بالحروف للشيكات والفواتير. كتابه رقم حروف شيك ريال tafqit النصوص"><a class="tag text" href="tools/number-to-words/"><span class="mark" aria-hidden="true"><bdi>مئة</bdi></span><strong>تفقيط الأرقام</strong><span class="desc">كتابة المبالغ بالحروف للشيكات والفواتير.</span></a></li>
     </ul>
   </section>
-  <section class="shelf" id="calc">
-    <h2>الحاسبات والتواريخ</h2>
+  <section class="shelf" id="money">
+    <h2>المال والعمل</h2>
     <ul>
-      <li data-search="ضريبه القيمه المضافه اضافه الضريبه الي السعر او استخراجها منه. فاتوره vat tax زكاه الحاسبات والتواريخ"><a class="tag calc" href="tools/vat/"><span class="mark" aria-hidden="true"><bdi>15%</bdi></span><strong>ضريبة القيمة المضافة</strong><span class="desc">إضافة الضريبة إلى السعر أو استخراجها منه.</span></a></li>
-      <li data-search="النسبه المئويه حساب نسبه من رقم، او نسبه التغير بين رقمين. بالمئه زياده نقص percent الحاسبات والتواريخ"><a class="tag calc" href="tools/percentage/"><span class="mark" aria-hidden="true"><bdi>%</bdi></span><strong>النسبة المئوية</strong><span class="desc">حساب نسبة من رقم، أو نسبة التغير بين رقمين.</span></a></li>
-      <li data-search="حاسبه الخصم السعر بعد الخصم وبعد الخصم الاضافي. تخفيض عرض كوبون discount sale الحاسبات والتواريخ"><a class="tag calc" href="tools/discount/"><span class="mark" aria-hidden="true"><bdi>−30%</bdi></span><strong>حاسبة الخصم</strong><span class="desc">السعر بعد الخصم وبعد الخصم الإضافي.</span></a></li>
-      <li data-search="حاسبه الاقساط القسط الشهري واجمالي التكلفه لاي تمويل. قرض تمويل ربح قسط loan الحاسبات والتواريخ"><a class="tag calc" href="tools/installments/"><span class="mark" aria-hidden="true"><bdi>12×</bdi></span><strong>حاسبة الأقساط</strong><span class="desc">القسط الشهري وإجمالي التكلفة لأي تمويل.</span></a></li>
-      <li data-search="حساب العمر عمرك بالميلادي والهجري وموعد ميلادك القادم. ميلاد سن age birthday الحاسبات والتواريخ"><a class="tag calc" href="tools/age/"><span class="mark" aria-hidden="true"><bdi>عمر</bdi></span><strong>حساب العمر</strong><span class="desc">عمرك بالميلادي والهجري وموعد ميلادك القادم.</span></a></li>
-      <li data-search="الفرق بين تاريخين عدد الايام والاسابيع وايام العمل بين تاريخين. مده ايام عمل days between الحاسبات والتواريخ"><a class="tag calc" href="tools/date-diff/"><span class="mark" aria-hidden="true"><bdi>7 أيام</bdi></span><strong>الفرق بين تاريخين</strong><span class="desc">عدد الأيام والأسابيع وأيام العمل بين تاريخين.</span></a></li>
-      <li data-search="تحويل هجري وميلادي تحويل التاريخ في الاتجاهين حسب تقويم ام القري. تقويم ام القري hijri gregorian الحاسبات والتواريخ"><a class="tag calc" href="tools/hijri/"><span class="mark" aria-hidden="true"><bdi>هـ م</bdi></span><strong>تحويل هجري وميلادي</strong><span class="desc">تحويل التاريخ في الاتجاهين حسب تقويم أم القرى.</span></a></li>
-      <li data-search="تحويل الوحدات الطول والوزن والحراره والمساحه والحجم والسرعه والبيانات. متر قدم كيلو رطل ميل units الحاسبات والتواريخ"><a class="tag calc" href="tools/unit-converter/"><span class="mark" aria-hidden="true"><bdi>كم</bdi></span><strong>تحويل الوحدات</strong><span class="desc">الطول والوزن والحرارة والمساحة والحجم والسرعة والبيانات.</span></a></li>
-      <li data-search="مؤشر كتله الجسم المؤشر ونطاق الوزن المناسب لطولك. وزن طول سمنه bmi الحاسبات والتواريخ"><a class="tag calc" href="tools/bmi/"><span class="mark" aria-hidden="true"><bdi>كجم</bdi></span><strong>مؤشر كتلة الجسم</strong><span class="desc">المؤشر ونطاق الوزن المناسب لطولك.</span></a></li>
+      <li data-search="ضريبه القيمه المضافه اضافه الضريبه الي السعر او استخراجها منه. فاتوره vat tax زكاه المال والعمل"><a class="tag money" href="tools/vat/"><span class="mark" aria-hidden="true"><bdi>15%</bdi></span><strong>ضريبة القيمة المضافة</strong><span class="desc">إضافة الضريبة إلى السعر أو استخراجها منه.</span></a></li>
+      <li data-search="حاسبه الخصم السعر بعد الخصم وبعد الخصم الاضافي. تخفيض عرض كوبون discount sale المال والعمل"><a class="tag money" href="tools/discount/"><span class="mark" aria-hidden="true"><bdi>−30%</bdi></span><strong>حاسبة الخصم</strong><span class="desc">السعر بعد الخصم وبعد الخصم الإضافي.</span></a></li>
+      <li data-search="حاسبه الاقساط القسط الشهري واجمالي التكلفه لاي تمويل. قرض تمويل ربح قسط loan المال والعمل"><a class="tag money" href="tools/installments/"><span class="mark" aria-hidden="true"><bdi>12×</bdi></span><strong>حاسبة الأقساط</strong><span class="desc">القسط الشهري وإجمالي التكلفة لأي تمويل.</span></a></li>
+    </ul>
+  </section>
+  <section class="shelf" id="date">
+    <h2>التواريخ والوقت</h2>
+    <ul>
+      <li data-search="حساب العمر عمرك بالميلادي والهجري وموعد ميلادك القادم. ميلاد سن age birthday التواريخ والوقت"><a class="tag date" href="tools/age/"><span class="mark" aria-hidden="true"><bdi>عمر</bdi></span><strong>حساب العمر</strong><span class="desc">عمرك بالميلادي والهجري وموعد ميلادك القادم.</span></a></li>
+      <li data-search="الفرق بين تاريخين عدد الايام والاسابيع وايام العمل بين تاريخين. مده ايام عمل days between التواريخ والوقت"><a class="tag date" href="tools/date-diff/"><span class="mark" aria-hidden="true"><bdi>7 أيام</bdi></span><strong>الفرق بين تاريخين</strong><span class="desc">عدد الأيام والأسابيع وأيام العمل بين تاريخين.</span></a></li>
+      <li data-search="تحويل هجري وميلادي تحويل التاريخ في الاتجاهين حسب تقويم ام القري. تقويم ام القري hijri gregorian التواريخ والوقت"><a class="tag date" href="tools/hijri/"><span class="mark" aria-hidden="true"><bdi>هـ م</bdi></span><strong>تحويل هجري وميلادي</strong><span class="desc">تحويل التاريخ في الاتجاهين حسب تقويم أم القرى.</span></a></li>
+    </ul>
+  </section>
+  <section class="shelf" id="calc">
+    <h2>الحاسبات</h2>
+    <ul>
+      <li data-search="النسبه المئويه حساب نسبه من رقم، او نسبه التغير بين رقمين. بالمئه زياده نقص percent الحاسبات"><a class="tag calc" href="tools/percentage/"><span class="mark" aria-hidden="true"><bdi>%</bdi></span><strong>النسبة المئوية</strong><span class="desc">حساب نسبة من رقم، أو نسبة التغير بين رقمين.</span></a></li>
+      <li data-search="تحويل الوحدات الطول والوزن والحراره والمساحه والحجم والسرعه والبيانات. متر قدم كيلو رطل ميل units الحاسبات"><a class="tag calc" href="tools/unit-converter/"><span class="mark" aria-hidden="true"><bdi>كم</bdi></span><strong>تحويل الوحدات</strong><span class="desc">الطول والوزن والحرارة والمساحة والحجم والسرعة والبيانات.</span></a></li>
+      <li data-search="مؤشر كتله الجسم المؤشر ونطاق الوزن المناسب لطولك. وزن طول سمنه bmi الحاسبات"><a class="tag calc" href="tools/bmi/"><span class="mark" aria-hidden="true"><bdi>كجم</bdi></span><strong>مؤشر كتلة الجسم</strong><span class="desc">المؤشر ونطاق الوزن المناسب لطولك.</span></a></li>
     </ul>
   </section>
   <section class="shelf" id="image">

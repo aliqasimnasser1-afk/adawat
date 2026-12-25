@@ -15,7 +15,9 @@ try {
 }
 
 const me = TOOLS.find((t) => t.slug === slug);
-const near = TOOLS.filter((t) => t.cat === me.cat && t !== me).slice(0, 6);
+const shelf = TOOLS.filter((t) => t.cat === me.cat);
+const at = shelf.indexOf(me);
+const near = [...shelf.slice(at + 1), ...shelf.slice(0, at)].slice(0, 6); // التي بعدها في القسم ثم من أوله
 if (near.length) {
   document.getElementById('near').append(
     h('h2', {}, 'أدوات من نفس القسم'),

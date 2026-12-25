@@ -78,6 +78,7 @@ const home = () => {
       <label class="sr" for="q">ابحث عن أداة</label>
       <input id="q" type="search" placeholder="ابحث: ضغط صورة، هجري، ضريبة" autocomplete="off">
     </form>
+    <nav aria-label="الأقسام"><ul class="jump">${shelves.map((c) => `<li><a href="#${c.id}">${c.name}</a></li>`).join('')}</ul></nav>
   </header>
 ${shelves.map((c) => `  <section class="shelf" id="${c.id}">
     <h2>${c.name}</h2>
