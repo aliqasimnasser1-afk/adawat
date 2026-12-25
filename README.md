@@ -1,70 +1,62 @@
 <div dir="rtl" align="center">
 
-<img src="assets/icon.svg" width="84" alt="">
+<a href="https://aliqasimnasser1-afk.github.io/adawat/"><img src="assets/icon.svg" width="128" alt="شعار أدوات: حرف الألف على شكل مفتاح ربط"></a>
 
 # أدوات
 
-**أدوات عربية مجانية تعمل داخل متصفحك.**
+**85 أداة عربية مجانية تعمل داخل متصفحك**
 
-[**افتح الموقع**](https://aliqasimnasser1-afk.github.io/adawat/)
+### [افتح الموقع](https://aliqasimnasser1-afk.github.io/adawat/)
 
-<img src="docs/screenshot.png" width="820" alt="الصفحة الرئيسية وفيها البحث وأقسام الأدوات">
+<a href="https://aliqasimnasser1-afk.github.io/adawat/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshot-dark.png">
+    <img src="docs/screenshot-light.png" width="880" alt="الصفحة الرئيسية لموقع أدوات وفيها البحث والأقسام وبطاقات الأدوات">
+  </picture>
+</a>
 
 </div>
 
 <div dir="rtl">
 
-أدوات للنصوص والحسابات والتواريخ والصور وملفات PDF. كل العمليات تتم على جهازك، فلا تُرفع ملفاتك ولا تحتاج إلى حساب.
+## فكرة الموقع
+
+مهام صغيرة تتكرر كل يوم: ضغط صورة، دمج ملفي PDF، تحويل تاريخ هجري، أو حساب ضريبة. أغلب المواقع التي تقدمها بالإنجليزية، أو تطلب تسجيلًا، أو ترفع ملفاتك إلى خوادمها.
+
+«أدوات» يجمع هذه المهام في مكان واحد وبالعربية. تفتح الأداة وتستخدمها مباشرة، وكل شيء يتم على جهازك.
 
 ## المميزات
 
-- **خصوصية:** لا يوجد خادم يستقبل الملفات، ولا إعلانات ولا تتبع
-- **عربي أولًا:** واجهة من اليمين لليسار، وتقبل الأرقام ١٢٣ و123
-- **دقة محلية:** تقويم أم القرى، وضريبة القيمة المضافة، وتفقيط المبالغ بالعملات العربية
-- **خفيف:** بدون إطار عمل، والمكتبات الكبيرة تُحمّل عند الحاجة فقط
-- يعمل على الجوال والكمبيوتر، بوضع نهاري وليلي
+- **ملفاتك تبقى عندك:** المعالجة داخل المتصفح، ولا يوجد خادم يستقبل ملفاتك
+- **مجاني بالكامل:** بدون تسجيل ولا إعلانات ولا تتبع
+- **عربي من الأساس:** واجهة من اليمين لليسار، وتقبل الأرقام ١٢٣ و123
+- **يناسب منطقتنا:** تقويم أم القرى، والزكاة، وضريبة القيمة المضافة، ونهاية الخدمة، واتجاه القبلة
+- **بحث سريع:** اكتب ما تحتاجه وتظهر الأداة فورًا
+- **لكل الأجهزة:** الجوال والتابلت والكمبيوتر، ويمكن تثبيته كتطبيق
+- **فاتح وداكن:** يتبع إعداد جهازك، ويمكنك تبديله بزر
 
-## التشغيل
+<div align="center">
 
-يحتاج إلى Node.js 22 أو أحدث للبناء والاختبارات، ولا توجد حزم تُثبّت.
+<img src="docs/mobile.png" width="820" alt="الموقع على الجوال: الصفحة الرئيسية والتقويم الهجري واتجاه القبلة">
 
 </div>
 
-```bash
-git clone https://github.com/aliqasimnasser1-afk/adawat.git
-cd adawat
-npm test
-npm run dev      # http://localhost:8000
-```
+## الأدوات
 
-<div dir="rtl">
-
-## إضافة أداة جديدة
-
-1. أضف سطرًا في `js/tools.js`
-2. أنشئ `tools/<slug>/logic.js` للحسابات و`tools/<slug>/tool.js` للواجهة
-3. أضف اختبارًا في `tests/<slug>.test.js`
-4. شغّل `npm run build` لتوليد الصفحات ثم `npm test`
-
-## تنظيم المشروع
-
-| المسار | المحتوى |
+| القسم | من أدواته |
 |---|---|
-| `js/tools.js` | سجل الأدوات والأقسام |
-| `js/ui.js` | عناصر الواجهة المشتركة |
-| `tools/` | كل أداة في مجلدها |
-| `scripts/build.mjs` | توليد الصفحات وخريطة الموقع |
-| `tests/` | اختبارات الحسابات |
-| `vendor/`، `fonts/` | مكتبات وخطوط مفتوحة المصدر مع رخصها |
+| [النصوص](https://aliqasimnasser1-afk.github.io/adawat/#text) | عداد الكلمات، إزالة التشكيل، تفقيط الأرقام، مقارنة نصين، تصحيح لغة الكيبورد |
+| [المال والعمل](https://aliqasimnasser1-afk.github.io/adawat/#money) | ضريبة القيمة المضافة، زكاة المال، نهاية الخدمة، صافي الراتب، حاسبة الأقساط |
+| [التواريخ والوقت](https://aliqasimnasser1-afk.github.io/adawat/#date) | تحويل هجري وميلادي، حساب العمر، التقويم الهجري، العد التنازلي، مؤقت |
+| [الحاسبات](https://aliqasimnasser1-afk.github.io/adawat/#calc) | آلة حاسبة علمية، المعدل الجامعي، النسبة المئوية، تحويل الوحدات، اتجاه القبلة |
+| [الصور](https://aliqasimnasser1-afk.github.io/adawat/#image) | ضغط الصور، تغيير المقاس، القص، العلامة المائية، تفريغ التوقيع |
+| [ملفات PDF](https://aliqasimnasser1-afk.github.io/adawat/#pdf) | دمج PDF، الصور إلى PDF، استخراج صفحات، تدوير |
+| [أدوات تقنية](https://aliqasimnasser1-afk.github.io/adawat/#misc) | رمز QR، كلمة مرور قوية، تنسيق JSON، بصمة الملفات |
+
+عندك فكرة أداة أو لقيت خطأ؟ [اكتبها هنا](https://github.com/aliqasimnasser1-afk/adawat/issues/new).
 
 ## الرخصة
 
 الكود متاح برخصة [MIT](LICENSE). المكتبات والخطوط في `vendor/` و`fonts/` لها رخصها الخاصة.
 
 </div>
-
----
-
-**English:** Adawat ("tools") is a collection of free Arabic utilities for text, calculations, dates, images and PDFs. Everything runs in the browser, so files are never uploaded. Plain HTML, CSS and JavaScript, with tests on Node's built-in runner.
-
-Built with [pdf-lib](https://github.com/Hopding/pdf-lib), [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator), [Readex Pro](https://github.com/ThomasJockin/readexpro) and [Lalezar](https://github.com/BornaIz/Lalezar).
