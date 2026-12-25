@@ -91,4 +91,5 @@ export const TOOLS = [
   { slug: 'rule-of-three', cat: 'calc', mark: 'س = ؟', name: 'قاعدة الثلاثة', desc: 'إيجاد القيمة المجهولة في التناسب.', keys: 'تناسب طردي عكسي نسبة proportion' },
   { slug: 'fractions', cat: 'calc', mark: '½', name: 'حاسبة الكسور', desc: 'جمع الكسور وطرحها وضربها وقسمتها مع التبسيط.', keys: 'كسر عدد كسري بسط مقام fraction' },
   { slug: 'scientific', cat: 'calc', mark: '√', name: 'آلة حاسبة علمية', desc: 'جذور وأسس ودوال مثلثية مع كتابة المعادلة كاملة.', keys: 'حاسبة جيب لوغاريتم calculator scientific' },
+  { slug: 'qibla', cat: 'calc', mark: 'القبلة', name: 'اتجاه القبلة', desc: 'زاوية القبلة من الشمال والمسافة إلى مكة.', keys: 'كعبة صلاة بوصلة qibla' },
 ];
