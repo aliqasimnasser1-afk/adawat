@@ -12,4 +12,5 @@ export const TOOLS = [
   { slug: 'remove-tashkeel', cat: 'text', mark: 'عَ ع', name: 'إزالة التشكيل', desc: 'حذف الحركات والتطويل من النص العربي.', keys: 'حركات فتحة ضمة كسرة تنوين diacritics' },
   { slug: 'clean-text', cat: 'text', mark: 'نص', name: 'تنظيف النص', desc: 'إزالة المسافات الزائدة والأسطر الفارغة والرموز المخفية.', keys: 'مسافات فراغات روابط ايموجي clean' },
   { slug: 'arabic-digits', cat: 'text', mark: '٣ 3', name: 'تحويل الأرقام', desc: 'التبديل بين الأرقام ٠١٢٣ و0123 داخل أي نص.', keys: 'هندية عربية انجليزية فارسية digits' },
+  { slug: 'sort-lines', cat: 'text', mark: 'أ ي', name: 'ترتيب الأسطر', desc: 'ترتيب القوائم أبجديًا وحذف الأسطر المكررة.', keys: 'فرز تكرار قائمة sort duplicate' },
 ];
