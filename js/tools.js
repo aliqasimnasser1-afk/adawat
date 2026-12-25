@@ -20,4 +20,5 @@ export const TOOLS = [
   { slug: 'discount', cat: 'calc', mark: '−30%', name: 'حاسبة الخصم', desc: 'السعر بعد الخصم وبعد الخصم الإضافي.', keys: 'تخفيض عرض كوبون discount sale' },
   { slug: 'installments', cat: 'calc', mark: '12×', name: 'حاسبة الأقساط', desc: 'القسط الشهري وإجمالي التكلفة لأي تمويل.', keys: 'قرض تمويل ربح قسط loan' },
   { slug: 'age', cat: 'calc', mark: 'عمر', name: 'حساب العمر', desc: 'عمرك بالميلادي والهجري وموعد ميلادك القادم.', keys: 'ميلاد سن age birthday' },
+  { slug: 'date-diff', cat: 'calc', mark: '7 أيام', name: 'الفرق بين تاريخين', desc: 'عدد الأيام والأسابيع وأيام العمل بين تاريخين.', keys: 'مدة ايام عمل days between' },
 ];
