@@ -81,4 +81,5 @@ export const TOOLS = [
   { slug: 'time-sum', cat: 'date', mark: '1:30+', name: 'جمع الأوقات', desc: 'جمع مدد مثل 1:30 و2:45 في مجموع واحد.', keys: 'ساعات دقائق تايم شيت sum time' },
   { slug: 'world-clock', cat: 'date', mark: 'GMT', name: 'الوقت في مدن العالم', desc: 'كم الساعة الآن في مدن أخرى، أو في وقت تختاره.', keys: 'توقيت فرق الوقت اجتماع time zone' },
   { slug: 'unix-time', cat: 'date', mark: '1970', name: 'تحويل Unix Time', desc: 'تحويل الطابع الزمني إلى تاريخ والعكس.', keys: 'timestamp epoch برمجة' },
+  { slug: 'due-date', cat: 'date', mark: 'حمل', name: 'موعد الولادة المتوقع', desc: 'الموعد التقريبي وأسبوع الحمل الحالي.', keys: 'حامل اسبوع طفل pregnancy' },
 ];
