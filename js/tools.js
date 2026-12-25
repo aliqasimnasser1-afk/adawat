@@ -9,4 +9,5 @@ export const CATEGORIES = [
 
 export const TOOLS = [
   { slug: 'word-counter', cat: 'text', mark: 'كلمة', name: 'عداد الكلمات', desc: 'عدد الكلمات والحروف والجمل ووقت القراءة.', keys: 'حساب احرف word count' },
+  { slug: 'remove-tashkeel', cat: 'text', mark: 'عَ ع', name: 'إزالة التشكيل', desc: 'حذف الحركات والتطويل من النص العربي.', keys: 'حركات فتحة ضمة كسرة تنوين diacritics' },
 ];
