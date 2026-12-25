@@ -24,4 +24,5 @@ export const TOOLS = [
   { slug: 'hijri', cat: 'calc', mark: 'هـ م', name: 'تحويل هجري وميلادي', desc: 'تحويل التاريخ في الاتجاهين حسب تقويم أم القرى.', keys: 'تقويم ام القرى hijri gregorian' },
   { slug: 'unit-converter', cat: 'calc', mark: 'كم', name: 'تحويل الوحدات', desc: 'الطول والوزن والحرارة والمساحة والحجم والسرعة والبيانات.', keys: 'متر قدم كيلو رطل ميل units' },
   { slug: 'bmi', cat: 'calc', mark: 'كجم', name: 'مؤشر كتلة الجسم', desc: 'المؤشر ونطاق الوزن المناسب لطولك.', keys: 'وزن طول سمنة bmi' },
+  { slug: 'image-compress', cat: 'image', mark: 'KB', name: 'ضغط الصور', desc: 'تصغير حجم عدة صور مع اختيار الجودة.', keys: 'تقليل حجم compress jpg' },
 ];
