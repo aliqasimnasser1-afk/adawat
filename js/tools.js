@@ -19,4 +19,5 @@ export const TOOLS = [
   { slug: 'percentage', cat: 'calc', mark: '%', name: 'النسبة المئوية', desc: 'حساب نسبة من رقم، أو نسبة التغير بين رقمين.', keys: 'بالمئة زيادة نقص percent' },
   { slug: 'discount', cat: 'calc', mark: '−30%', name: 'حاسبة الخصم', desc: 'السعر بعد الخصم وبعد الخصم الإضافي.', keys: 'تخفيض عرض كوبون discount sale' },
   { slug: 'installments', cat: 'calc', mark: '12×', name: 'حاسبة الأقساط', desc: 'القسط الشهري وإجمالي التكلفة لأي تمويل.', keys: 'قرض تمويل ربح قسط loan' },
+  { slug: 'age', cat: 'calc', mark: 'عمر', name: 'حساب العمر', desc: 'عمرك بالميلادي والهجري وموعد ميلادك القادم.', keys: 'ميلاد سن age birthday' },
 ];
