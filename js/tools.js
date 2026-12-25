@@ -92,4 +92,5 @@ export const TOOLS = [
   { slug: 'fractions', cat: 'calc', mark: '½', name: 'حاسبة الكسور', desc: 'جمع الكسور وطرحها وضربها وقسمتها مع التبسيط.', keys: 'كسر عدد كسري بسط مقام fraction' },
   { slug: 'scientific', cat: 'calc', mark: '√', name: 'آلة حاسبة علمية', desc: 'جذور وأسس ودوال مثلثية مع كتابة المعادلة كاملة.', keys: 'حاسبة جيب لوغاريتم calculator scientific' },
   { slug: 'qibla', cat: 'calc', mark: 'القبلة', name: 'اتجاه القبلة', desc: 'زاوية القبلة من الشمال والمسافة إلى مكة.', keys: 'كعبة صلاة بوصلة qibla' },
+  { slug: 'image-watermark', cat: 'image', mark: 'حقوق', name: 'علامة مائية على الصور', desc: 'كتابة اسمك أو حسابك فوق الصورة.', keys: 'حقوق توقيع كتابة watermark' },
 ];
